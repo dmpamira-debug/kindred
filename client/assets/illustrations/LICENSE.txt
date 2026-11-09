@@ -1,0 +1,6 @@
+Illustrations in this folder: "Open Doodles" by Pablo Stanley (https://www.opendoodles.com),
+released under CC0 1.0 Universal (public domain dedication): https://creativecommons.org/publicdomain/zero/1.0/
+Recoloured to black and grey for Kindred. Attribution is not required but is given with thanks.
+
+Default people illustrations (served from /avatars) are generated with DiceBear (MIT) using the
+"Notionists" style by Zoish, licensed CC0 1.0: https://www.dicebear.com/licenses

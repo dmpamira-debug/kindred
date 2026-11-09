@@ -1,0 +1,123 @@
+/* Kindred design tokens + base styles.
+   Black and white, light and dark themes, compact app-style type using the device's own system font
+   (San Francisco on iPhone, Roboto on Android, Segoe UI on Windows) — like Instagram and WhatsApp.
+   Status is never shown by colour alone: icons, weight and borders carry meaning. */
+
+/* ── Light theme (default) ── */
+:root {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #F2F2F2;
+  --surface-3: #E3E3E3;
+  --ink: #000000;
+  --ink-2: #3D3D3D;
+  --ink-3: #5C5C5C;
+  --line: #D6D6D6;
+  --line-strong: #000000;
+
+  /* Kept as names so components stay simple; in black & white they all resolve to ink / paper. */
+  --primary: var(--ink);
+  --primary-hover: #262626;
+  --primary-soft: var(--surface-2);
+  --on-primary: var(--bg);
+  --marigold: var(--ink);
+  --marigold-soft: var(--surface-2);
+  --marigold-ink: var(--ink);
+  --green: var(--ink);
+  --green-soft: var(--surface-2);
+  --danger: var(--ink);
+  --danger-soft: var(--surface-2);
+  --focus: var(--ink);
+
+  --font-display: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.87rem;
+  --text-md: 1rem;
+  --text-lg: 1.07rem;
+  --text-xl: 1.2rem;
+  --text-2xl: 1.4rem;
+  --text-3xl: 1.6rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --shadow-1: none;
+  --shadow-2: 0 10px 30px -12px rgba(0, 0, 0, 0.25);
+  --shadow-3: 0 24px 60px -20px rgba(0, 0, 0, 0.4);
+
+  --tap: 44px;
+  --sidebar-w: 0px;
+  --content-max: 640px;
+  --bar-h: 56px;
+  --tabbar-h: 58px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: light;
+}
+
+/* ── Dark theme: chosen in the app, or following the device when no choice is saved ── */
+:root[data-theme="dark"] {
+  --bg: #000000; --surface: #0D0D0D; --surface-2: #1C1C1C; --surface-3: #2E2E2E;
+  --ink: #FFFFFF; --ink-2: #D1D1D1; --ink-3: #ADADAD; --line: #333333; --line-strong: #FFFFFF;
+  --primary-hover: #E0E0E0;
+  --shadow-2: 0 10px 30px -12px rgba(0, 0, 0, 0.9); --shadow-3: 0 24px 60px -20px rgba(0, 0, 0, 1);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000000; --surface: #0D0D0D; --surface-2: #1C1C1C; --surface-3: #2E2E2E;
+    --ink: #FFFFFF; --ink-2: #D1D1D1; --ink-3: #ADADAD; --line: #333333; --line-strong: #FFFFFF;
+    --primary-hover: #E0E0E0;
+    --shadow-2: 0 10px 30px -12px rgba(0, 0, 0, 0.9); --shadow-3: 0 24px 60px -20px rgba(0, 0, 0, 1);
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 15px; -webkit-text-size-adjust: 100%; }
+html.large-text { font-size: 18px; }
+body {
+  margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: var(--text-md); line-height: 1.45; font-weight: 400;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.25; margin: 0 0 var(--space-3); letter-spacing: -0.01em; }
+h1 { font-size: var(--text-3xl); }
+h2 { font-size: var(--text-xl); }
+h3 { font-size: var(--text-lg); }
+h4 { font-size: var(--text-md); margin: 0 0 var(--space-2); font-weight: 600; }
+strong, b { font-weight: 600; }
+button, input, select, textarea { font-size: 1rem; }
+p { margin: 0 0 var(--space-3); max-width: 68ch; }
+a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; color: var(--ink); }
+img { max-width: 100%; display: block; }
+small, .muted { color: var(--ink-2); }
+.subtle { color: var(--ink-3); font-size: var(--text-sm); }
+hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-5) 0; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: var(--space-4); top: -120px; z-index: 100; background: var(--surface); color: var(--ink); padding: var(--space-3) var(--space-4); border: 2px solid var(--ink); border-radius: var(--radius-md); }
+.skip-link:focus { top: var(--space-4); }
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Inline icons default to text size unless a component sizes them. */
+svg { width: 1.25em; height: 1.25em; flex: none; vertical-align: middle; }
+.list > li > svg { width: 22px; height: 22px; color: var(--ink-3); }
