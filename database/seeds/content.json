@@ -1,0 +1,2729 @@
+{
+ "games": [
+  {
+   "slug": "family-memories",
+   "title": "Family Memories",
+   "category": "family",
+   "description": "Gentle questions about childhood, family history and the funny moments you share.",
+   "instructions": "Take turns reading a question aloud. Anyone can answer — or skip. There are no wrong answers.",
+   "game_type": "conversation",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "What is one childhood memory you still think about?",
+     "category": "memory"
+    },
+    {
+     "text": "What is the funniest thing that ever happened at a family meal?",
+     "category": "funny"
+    },
+    {
+     "text": "Which family tradition would you never want to lose?",
+     "category": "personal"
+    },
+    {
+     "text": "What did your home smell like when you were little?",
+     "category": "memory"
+    },
+    {
+     "text": "Who in the family taught you something you still use today?",
+     "category": "personal"
+    },
+    {
+     "text": "What is a story about our grandparents you wish more people knew?",
+     "category": "deep"
+    },
+    {
+     "text": "What game did you play most as a child?",
+     "category": "quick"
+    },
+    {
+     "text": "What is a moment you felt really proud of someone in this family?",
+     "category": "deep"
+    },
+    {
+     "text": "Which holiday or celebration do you remember most clearly?",
+     "category": "memory"
+    },
+    {
+     "text": "What is something our family does that other families find unusual?",
+     "category": "funny"
+    },
+    {
+     "text": "If our family had a motto, what would it be?",
+     "category": "light"
+    },
+    {
+     "text": "What is something you wish we did together more often?",
+     "category": "personal"
+    }
+   ]
+  },
+  {
+   "slug": "how-well-family",
+   "title": "How Well Do You Know Us?",
+   "category": "family",
+   "description": "One person is in the spotlight. Everyone else guesses their answer, then they reveal it.",
+   "instructions": "The spotlight passes round each turn. Everyone guesses out loud, then the person in the spotlight shares the real answer.",
+   "game_type": "guess",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "What is {name}'s favourite meal?",
+     "category": "light"
+    },
+    {
+     "text": "What would {name} do with a free Saturday?",
+     "category": "light"
+    },
+    {
+     "text": "What was {name} like as a young child?",
+     "category": "light"
+    },
+    {
+     "text": "What is {name}'s favourite song to sing along to?",
+     "category": "light"
+    },
+    {
+     "text": "Which place would {name} most like to visit?",
+     "category": "light"
+    },
+    {
+     "text": "What is {name}'s biggest pet peeve?",
+     "category": "light"
+    },
+    {
+     "text": "What job did {name} dream of as a child?",
+     "category": "light"
+    },
+    {
+     "text": "What snack can {name} never resist?",
+     "category": "light"
+    },
+    {
+     "text": "What is {name}'s favourite family memory?",
+     "category": "light"
+    },
+    {
+     "text": "What would {name} name a family pet?",
+     "category": "light"
+    },
+    {
+     "text": "What is {name}'s secret talent?",
+     "category": "light"
+    },
+    {
+     "text": "How does {name} like to relax after a long day?",
+     "category": "light"
+    }
+   ]
+  },
+  {
+   "slug": "who-remembers",
+   "title": "Who Remembers?",
+   "category": "family",
+   "description": "A memory challenge — see who remembers the most detail about the moments you shared.",
+   "instructions": "Read the prompt. Everyone shares what they remember. Enjoy the differences in each version of the story!",
+   "game_type": "conversation",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "Who remembers the first trip we took together? Where did we go?",
+     "category": "memory"
+    },
+    {
+     "text": "Who remembers what we ate at the last big family celebration?",
+     "category": "memory"
+    },
+    {
+     "text": "Who remembers a time something went hilariously wrong at home?",
+     "category": "funny"
+    },
+    {
+     "text": "Who remembers the name of our first neighbour?",
+     "category": "quick"
+    },
+    {
+     "text": "Who remembers the song that was always playing in the house?",
+     "category": "memory"
+    },
+    {
+     "text": "Who remembers the first time the youngest person here walked or talked?",
+     "category": "memory"
+    },
+    {
+     "text": "Who remembers a time we got lost, and how we found our way?",
+     "category": "funny"
+    },
+    {
+     "text": "Who remembers a big storm, power cut or unusual day at home?",
+     "category": "memory"
+    },
+    {
+     "text": "Who remembers a gift that made someone in this family cry happy tears?",
+     "category": "deep"
+    },
+    {
+     "text": "Who remembers the last photo we all took together?",
+     "category": "quick"
+    }
+   ]
+  },
+  {
+   "slug": "complete-the-story",
+   "title": "Complete the Story",
+   "category": "family",
+   "description": "One person starts a story and everyone adds a line. See where it ends up!",
+   "instructions": "Read the opening line. Each person adds one or two sentences, then passes it on.",
+   "game_type": "story",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "One morning, Grandma opened the front door and found a goat wearing a hat…",
+     "category": "light"
+    },
+    {
+     "text": "The family car started talking on the way to the market…",
+     "category": "light"
+    },
+    {
+     "text": "Nobody knew why the old suitcase in the cupboard was humming…",
+     "category": "light"
+    },
+    {
+     "text": "On the day the rain fell upwards, our street decided to throw a party…",
+     "category": "light"
+    },
+    {
+     "text": "The youngest child woke up and discovered they were the mayor of the town…",
+     "category": "light"
+    },
+    {
+     "text": "A letter arrived addressed to our family — but it was dated one hundred years in the future…",
+     "category": "light"
+    },
+    {
+     "text": "The cooking pot announced it would only make food for people who told a joke…",
+     "category": "light"
+    },
+    {
+     "text": "At the wedding, the cake suddenly rolled out of the door and down the hill…",
+     "category": "light"
+    },
+    {
+     "text": "Our dog came home with a map in its mouth…",
+     "category": "light"
+    },
+    {
+     "text": "When the lights went out, everyone heard a tiny voice say, \"My turn to tell a story.\"…",
+     "category": "light"
+    }
+   ]
+  },
+  {
+   "slug": "family-would-you-rather",
+   "title": "Family Would You Rather?",
+   "category": "family",
+   "description": "Family-friendly choices that start fun debates at the table.",
+   "instructions": "Read both options. Everyone picks one and explains why.",
+   "game_type": "would_you_rather",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "Have breakfast for dinner every day — or — Have dinner for breakfast every day?",
+     "options": [
+      "Have breakfast for dinner every day",
+      "Have dinner for breakfast every day"
+     ],
+     "category": "funny"
+    },
+    {
+     "text": "Go on a family road trip — or — Go on a family boat trip?",
+     "options": [
+      "Go on a family road trip",
+      "Go on a family boat trip"
+     ],
+     "category": "funny"
+    },
+    {
+     "text": "Be able to talk to animals — or — Be able to speak every human language?",
+     "options": [
+      "Be able to talk to animals",
+      "Be able to speak every human language"
+     ],
+     "category": "funny"
+    },
+    {
+     "text": "Live in a treehouse — or — Live in a houseboat?",
+     "options": [
+      "Live in a treehouse",
+      "Live in a houseboat"
+     ],
+     "category": "funny"
+    },
+    {
+     "text": "Have a family band — or — Have a family cooking show?",
+     "options": [
+      "Have a family band",
+      "Have a family cooking show"
+     ],
+     "category": "funny"
+    },
+    {
+     "text": "Relive your favourite birthday — or — Skip ahead to see your next one?",
+     "options": [
+      "Relive your favourite birthday",
+      "Skip ahead to see your next one"
+     ],
+     "category": "funny"
+    },
+    {
+     "text": "Always be five minutes early — or — Always be a little bit late but full of energy?",
+     "options": [
+      "Always be five minutes early",
+      "Always be a little bit late but full of energy"
+     ],
+     "category": "funny"
+    },
+    {
+     "text": "Have a garden full of fruit trees — or — Have a garden with a swimming pool?",
+     "options": [
+      "Have a garden full of fruit trees",
+      "Have a garden with a swimming pool"
+     ],
+     "category": "funny"
+    },
+    {
+     "text": "Know every family story from 100 years ago — or — Know one story from 100 years in the future?",
+     "options": [
+      "Know every family story from 100 years ago",
+      "Know one story from 100 years in the future"
+     ],
+     "category": "personal"
+    },
+    {
+     "text": "Do all the cooking for a week — or — Do all the dishes for a week?",
+     "options": [
+      "Do all the cooking for a week",
+      "Do all the dishes for a week"
+     ],
+     "category": "funny"
+    },
+    {
+     "text": "Have a snow day once a year — or — Have an extra holiday at the beach once a year?",
+     "options": [
+      "Have a snow day once a year",
+      "Have an extra holiday at the beach once a year"
+     ],
+     "category": "funny"
+    },
+    {
+     "text": "Have a grandparent teach you their best skill — or — Teach a grandparent your best skill?",
+     "options": [
+      "Have a grandparent teach you their best skill",
+      "Teach a grandparent your best skill"
+     ],
+     "category": "personal"
+    }
+   ]
+  },
+  {
+   "slug": "how-well-friends",
+   "title": "How Well Do You Know Me?",
+   "category": "friends",
+   "description": "Test how well your friends really know you — and learn something new.",
+   "instructions": "The person in the spotlight hears the question. Everyone guesses, then they reveal the answer.",
+   "game_type": "guess",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "What is {name}'s go-to order at a restaurant?",
+     "category": "light"
+    },
+    {
+     "text": "What would {name} do if they won a big prize tomorrow?",
+     "category": "light"
+    },
+    {
+     "text": "What is {name}'s most-used emoji?",
+     "category": "light"
+    },
+    {
+     "text": "Which film could {name} watch again and again?",
+     "category": "light"
+    },
+    {
+     "text": "What is {name}'s dream job if money didn't matter?",
+     "category": "light"
+    },
+    {
+     "text": "Which season does {name} love most?",
+     "category": "light"
+    },
+    {
+     "text": "What is {name} secretly great at?",
+     "category": "light"
+    },
+    {
+     "text": "What would {name} bring to a desert island?",
+     "category": "light"
+    },
+    {
+     "text": "Where would {name} live if they could live anywhere?",
+     "category": "light"
+    },
+    {
+     "text": "What is {name}'s favourite way to spend an evening?",
+     "category": "light"
+    },
+    {
+     "text": "What was {name}'s first impression of this group?",
+     "category": "light"
+    },
+    {
+     "text": "What is something {name} has always wanted to learn?",
+     "category": "light"
+    }
+   ]
+  },
+  {
+   "slug": "unfiltered-conversation",
+   "title": "The Unfiltered Conversation",
+   "category": "friends",
+   "description": "Interesting questions that open honest, real conversations between friends.",
+   "instructions": "Pick a mood, read a question, and answer as honestly as you feel comfortable. Skipping is always fine.",
+   "game_type": "conversation",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "What is something exciting happening in your life right now?",
+     "category": "light"
+    },
+    {
+     "text": "What is a belief you held strongly five years ago that you have changed?",
+     "category": "deep"
+    },
+    {
+     "text": "When do you feel most like yourself?",
+     "category": "personal"
+    },
+    {
+     "text": "What is something you are quietly proud of?",
+     "category": "personal"
+    },
+    {
+     "text": "What does a really good friend do that others might not notice?",
+     "category": "deep"
+    },
+    {
+     "text": "What is the best advice you have ever ignored?",
+     "category": "funny"
+    },
+    {
+     "text": "What are you looking forward to this month?",
+     "category": "quick"
+    },
+    {
+     "text": "What is a small thing that makes your day better?",
+     "category": "light"
+    },
+    {
+     "text": "What is something you are still figuring out?",
+     "category": "deep"
+    },
+    {
+     "text": "If we had an entire free weekend, what would we do?",
+     "category": "light"
+    },
+    {
+     "text": "What is a risk you are glad you took?",
+     "category": "personal"
+    },
+    {
+     "text": "What would you tell your younger self about friendship?",
+     "category": "deep"
+    }
+   ]
+  },
+  {
+   "slug": "friends-would-you-rather",
+   "title": "Would You Rather?",
+   "category": "friends",
+   "description": "Funny, difficult and unexpected choices. Defend your answer!",
+   "instructions": "Read both options. Everyone chooses, then the minority has to convince the majority.",
+   "game_type": "would_you_rather",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "Only be able to whisper — or — Only be able to shout?",
+     "options": [
+      "Only be able to whisper",
+      "Only be able to shout"
+     ],
+     "category": "funny"
+    },
+    {
+     "text": "Have a rewind button for your life — or — Have a pause button for your life?",
+     "options": [
+      "Have a rewind button for your life",
+      "Have a pause button for your life"
+     ],
+     "category": "personal"
+    },
+    {
+     "text": "Never use social media again — or — Never watch another film or series?",
+     "options": [
+      "Never use social media again",
+      "Never watch another film or series"
+     ],
+     "category": "funny"
+    },
+    {
+     "text": "Be famous for something embarrassing — or — Be unknown for something amazing?",
+     "options": [
+      "Be famous for something embarrassing",
+      "Be unknown for something amazing"
+     ],
+     "category": "funny"
+    },
+    {
+     "text": "Have unlimited free travel — or — Have unlimited free food?",
+     "options": [
+      "Have unlimited free travel",
+      "Have unlimited free food"
+     ],
+     "category": "funny"
+    },
+    {
+     "text": "Always know when someone is lying — or — Always get away with lying?",
+     "options": [
+      "Always know when someone is lying",
+      "Always get away with lying"
+     ],
+     "category": "funny"
+    },
+    {
+     "text": "Live without music — or — Live without your favourite food?",
+     "options": [
+      "Live without music",
+      "Live without your favourite food"
+     ],
+     "category": "funny"
+    },
+    {
+     "text": "Be the funniest person in the room — or — Be the smartest person in the room?",
+     "options": [
+      "Be the funniest person in the room",
+      "Be the smartest person in the room"
+     ],
+     "category": "funny"
+    },
+    {
+     "text": "Lose your phone for a week — or — Lose your voice for a week?",
+     "options": [
+      "Lose your phone for a week",
+      "Lose your voice for a week"
+     ],
+     "category": "funny"
+    },
+    {
+     "text": "Be able to fly but only one metre off the ground — or — Be invisible but only when nobody is looking?",
+     "options": [
+      "Be able to fly but only one metre off the ground",
+      "Be invisible but only when nobody is looking"
+     ],
+     "category": "funny"
+    },
+    {
+     "text": "Know how every story ends — or — Never be able to finish a story?",
+     "options": [
+      "Know how every story ends",
+      "Never be able to finish a story"
+     ],
+     "category": "light"
+    },
+    {
+     "text": "Have one best friend for life — or — Have a big circle of good friends?",
+     "options": [
+      "Have one best friend for life",
+      "Have a big circle of good friends"
+     ],
+     "category": "personal"
+    }
+   ]
+  },
+  {
+   "slug": "guess-about-me",
+   "title": "Guess About Me",
+   "category": "friends",
+   "description": "Guess the spotlight person’s preferences and experiences — yes or no, this or that.",
+   "instructions": "Everyone guesses the answer for the person in the spotlight, then they reveal it (and tell the story!).",
+   "game_type": "guess",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "Has {name} ever been on a plane? Where to?",
+     "category": "light"
+    },
+    {
+     "text": "Is {name} a morning person or a night owl?",
+     "category": "light"
+    },
+    {
+     "text": "Would {name} rather go to the beach or the mountains?",
+     "category": "light"
+    },
+    {
+     "text": "Has {name} ever cooked a meal for more than ten people?",
+     "category": "light"
+    },
+    {
+     "text": "Tea or coffee for {name}?",
+     "category": "light"
+    },
+    {
+     "text": "Has {name} ever sung on a stage?",
+     "category": "light"
+    },
+    {
+     "text": "Has {name} ever met someone famous?",
+     "category": "light"
+    },
+    {
+     "text": "Would {name} choose a quiet night in or a big night out?",
+     "category": "light"
+    },
+    {
+     "text": "Has {name} ever broken a bone?",
+     "category": "light"
+    },
+    {
+     "text": "Can {name} swim?",
+     "category": "light"
+    }
+   ]
+  },
+  {
+   "slug": "memory-lane-friends",
+   "title": "Memory Lane",
+   "category": "friends",
+   "description": "Questions about the moments your friendship is built on.",
+   "instructions": "Read a prompt and share what you remember. Bring out the photos if you have them!",
+   "game_type": "conversation",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "How did we first meet — and what did you think of me?",
+     "category": "memory"
+    },
+    {
+     "text": "What is the funniest moment we have shared?",
+     "category": "funny"
+    },
+    {
+     "text": "What trip or outing do you remember most?",
+     "category": "memory"
+    },
+    {
+     "text": "Remember that time we… finish the sentence with your favourite memory.",
+     "category": "memory"
+    },
+    {
+     "text": "When did you realise we had become real friends?",
+     "category": "deep"
+    },
+    {
+     "text": "What inside joke do we have, and where did it start?",
+     "category": "funny"
+    },
+    {
+     "text": "What was the hardest moment you went through where a friend showed up?",
+     "category": "deep"
+    },
+    {
+     "text": "What song reminds you of our friendship?",
+     "category": "quick"
+    },
+    {
+     "text": "What is something we said we would do together but never did?",
+     "category": "personal"
+    },
+    {
+     "text": "What is a small moment with this group that still makes you smile?",
+     "category": "light"
+    }
+   ]
+  },
+  {
+   "slug": "two-truths-friends",
+   "title": "Two Truths and a Lie",
+   "category": "friends",
+   "description": "Share three statements about yourself. Everyone guesses which one is false.",
+   "instructions": "The spotlight person thinks of two true facts and one believable lie on the theme. Everyone votes, then the truth comes out.",
+   "game_type": "two_truths",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "Theme: places you have been",
+     "category": "light"
+    },
+    {
+     "text": "Theme: food",
+     "category": "light"
+    },
+    {
+     "text": "Theme: when you were a child",
+     "category": "light"
+    },
+    {
+     "text": "Theme: school days",
+     "category": "light"
+    },
+    {
+     "text": "Theme: hidden talents",
+     "category": "light"
+    },
+    {
+     "text": "Theme: things that scare you",
+     "category": "light"
+    },
+    {
+     "text": "Theme: your first job",
+     "category": "light"
+    },
+    {
+     "text": "Theme: anything goes!",
+     "category": "light"
+    }
+   ]
+  },
+  {
+   "slug": "love-languages-and-beyond",
+   "title": "Love Languages and Beyond",
+   "category": "couples",
+   "description": "Questions about affection, appreciation and how each of you feels most cared for.",
+   "instructions": "Take turns asking. Listen without fixing — just understand.",
+   "game_type": "conversation",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "What is something I could do this week to make you feel appreciated?",
+     "category": "personal"
+    },
+    {
+     "text": "When did you last feel really loved by me? What happened?",
+     "category": "deep"
+    },
+    {
+     "text": "Do you prefer kind words, quality time, help, gifts, or a hug?",
+     "category": "quick"
+    },
+    {
+     "text": "What small gesture means more to you than I might realise?",
+     "category": "personal"
+    },
+    {
+     "text": "How do you like to be comforted when you are stressed?",
+     "category": "deep"
+    },
+    {
+     "text": "What is a compliment you would love to hear more often?",
+     "category": "personal"
+    },
+    {
+     "text": "What does a perfect ordinary evening together look like?",
+     "category": "light"
+    },
+    {
+     "text": "How did your family show love when you were growing up?",
+     "category": "deep"
+    },
+    {
+     "text": "What is one thing you think we should do more often?",
+     "category": "personal"
+    },
+    {
+     "text": "What makes you feel most connected to me?",
+     "category": "deep"
+    }
+   ]
+  },
+  {
+   "slug": "our-future-together",
+   "title": "Our Future Together",
+   "category": "couples",
+   "description": "Dream together about goals, adventures and the life you are building.",
+   "instructions": "Answer for yourself first, then talk about where your answers meet.",
+   "game_type": "conversation",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "What is one experience you would love us to have together?",
+     "category": "light"
+    },
+    {
+     "text": "Where do you see us in five years?",
+     "category": "deep"
+    },
+    {
+     "text": "What tradition would you like us to start?",
+     "category": "personal"
+    },
+    {
+     "text": "What is a skill we could learn together?",
+     "category": "light"
+    },
+    {
+     "text": "What would our dream home have in it?",
+     "category": "light"
+    },
+    {
+     "text": "What is one goal you would love my support with this year?",
+     "category": "personal"
+    },
+    {
+     "text": "What does a good life look like to you when we are older?",
+     "category": "deep"
+    },
+    {
+     "text": "Which place should we visit before anywhere else?",
+     "category": "quick"
+    },
+    {
+     "text": "How do you want to celebrate our next big milestone?",
+     "category": "light"
+    },
+    {
+     "text": "What is something we have overcome that makes you hopeful about the future?",
+     "category": "deep"
+    }
+   ]
+  },
+  {
+   "slug": "how-well-couples",
+   "title": "How Well Do We Know Each Other?",
+   "category": "couples",
+   "description": "Guess your partner’s answers. Keep it playful — every miss is something new to learn.",
+   "instructions": "Read the question about the person in the spotlight. The other guesses, then the real answer is revealed.",
+   "game_type": "guess",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "What is {name}'s comfort food?",
+     "category": "light"
+    },
+    {
+     "text": "What is {name}'s favourite memory of us?",
+     "category": "light"
+    },
+    {
+     "text": "Where would {name} choose for a surprise date?",
+     "category": "light"
+    },
+    {
+     "text": "What is {name} most proud of this year?",
+     "category": "light"
+    },
+    {
+     "text": "What song makes {name} think of us?",
+     "category": "light"
+    },
+    {
+     "text": "What would {name} change about our home?",
+     "category": "light"
+    },
+    {
+     "text": "What is {name}'s favourite way to spend a lazy Sunday?",
+     "category": "light"
+    },
+    {
+     "text": "What is a small thing that always annoys {name}?",
+     "category": "light"
+    },
+    {
+     "text": "What was {name}'s first impression of me?",
+     "category": "light"
+    },
+    {
+     "text": "What gift would {name} love but never ask for?",
+     "category": "light"
+    },
+    {
+     "text": "What is {name} most looking forward to right now?",
+     "category": "light"
+    },
+    {
+     "text": "What is {name}'s idea of a perfect holiday?",
+     "category": "light"
+    }
+   ]
+  },
+  {
+   "slug": "appreciation-game",
+   "title": "The Appreciation Game",
+   "category": "couples",
+   "description": "Take turns sharing what you appreciate about each other. Simple and powerful.",
+   "instructions": "Read the prompt and finish the sentence for your partner. Say it out loud — it matters.",
+   "game_type": "gratitude",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "Something you did recently that I really noticed was…",
+     "category": "light"
+    },
+    {
+     "text": "One thing I admire about the way you treat people is…",
+     "category": "light"
+    },
+    {
+     "text": "A time you made a hard day easier for me was…",
+     "category": "light"
+    },
+    {
+     "text": "Something you are better at than you think is…",
+     "category": "light"
+    },
+    {
+     "text": "A way you have grown that makes me proud is…",
+     "category": "light"
+    },
+    {
+     "text": "Something you do that makes our home feel like home is…",
+     "category": "light"
+    },
+    {
+     "text": "One of my favourite things about your personality is…",
+     "category": "light"
+    },
+    {
+     "text": "A sacrifice you made that I am thankful for is…",
+     "category": "light"
+    },
+    {
+     "text": "Something that always makes me smile about you is…",
+     "category": "light"
+    },
+    {
+     "text": "If I could thank you for one thing today, it would be…",
+     "category": "light"
+    }
+   ]
+  },
+  {
+   "slug": "deep-conversations-couples",
+   "title": "Deep Conversations",
+   "category": "couples",
+   "description": "Questions that build emotional understanding. Best for a quiet evening.",
+   "instructions": "Go slowly. Ask a follow-up question before moving on.",
+   "game_type": "conversation",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "What is a fear you rarely talk about?",
+     "category": "deep"
+    },
+    {
+     "text": "When do you feel most understood by me?",
+     "category": "deep"
+    },
+    {
+     "text": "What is something from your past that still shapes how you love?",
+     "category": "deep"
+    },
+    {
+     "text": "What do you need more of from me during busy seasons?",
+     "category": "personal"
+    },
+    {
+     "text": "How can I support your dreams better?",
+     "category": "personal"
+    },
+    {
+     "text": "What is a misunderstanding between us you would like to clear up?",
+     "category": "deep"
+    },
+    {
+     "text": "What does trust look like to you day to day?",
+     "category": "deep"
+    },
+    {
+     "text": "What part of yourself do you hope I always see?",
+     "category": "deep"
+    },
+    {
+     "text": "What helps you feel safe to be honest with me?",
+     "category": "deep"
+    },
+    {
+     "text": "What have you learned about love from being with me?",
+     "category": "deep"
+    },
+    {
+     "text": "What is one hope you have for us that you have never said out loud?",
+     "category": "deep"
+    },
+    {
+     "text": "How has your week really been?",
+     "category": "personal"
+    }
+   ]
+  },
+  {
+   "slug": "beyond-the-office",
+   "title": "Beyond the Office",
+   "category": "colleagues",
+   "description": "Light questions to know your colleagues as people, not just job titles.",
+   "instructions": "Go round the group. Keep it light and skip anything you prefer not to share.",
+   "game_type": "conversation",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "What skill are you currently trying to improve?",
+     "category": "light"
+    },
+    {
+     "text": "What is something interesting you have learned recently?",
+     "category": "light"
+    },
+    {
+     "text": "What was your very first job?",
+     "category": "quick"
+    },
+    {
+     "text": "What hobby would surprise people here?",
+     "category": "funny"
+    },
+    {
+     "text": "If you could swap jobs with anyone here for a day, who and why?",
+     "category": "funny"
+    },
+    {
+     "text": "What is the best piece of career advice you have received?",
+     "category": "personal"
+    },
+    {
+     "text": "What does your ideal weekend look like?",
+     "category": "light"
+    },
+    {
+     "text": "What is a book, podcast or video that changed how you work?",
+     "category": "light"
+    },
+    {
+     "text": "What were you known for at school?",
+     "category": "funny"
+    },
+    {
+     "text": "What is one thing that makes a team great to work in?",
+     "category": "personal"
+    },
+    {
+     "text": "What is a small win you had this week?",
+     "category": "quick"
+    },
+    {
+     "text": "How is that project you were working on progressing?",
+     "category": "light"
+    }
+   ]
+  },
+  {
+   "slug": "guess-who-colleagues",
+   "title": "Guess Who?",
+   "category": "colleagues",
+   "description": "Read a statement and guess which colleague it describes. The person in the spotlight answers honestly.",
+   "instructions": "Everyone guesses whether the statement is true for the person in the spotlight, then they reveal it.",
+   "game_type": "guess",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "Has {name} lived in more than two cities?",
+     "category": "light"
+    },
+    {
+     "text": "Does {name} speak more than two languages?",
+     "category": "light"
+    },
+    {
+     "text": "Has {name} ever run a race or marathon?",
+     "category": "light"
+    },
+    {
+     "text": "Did {name} want to be a pilot, doctor or artist as a child?",
+     "category": "light"
+    },
+    {
+     "text": "Is {name} the person who always brings snacks?",
+     "category": "light"
+    },
+    {
+     "text": "Can {name} play a musical instrument?",
+     "category": "light"
+    },
+    {
+     "text": "Has {name} ever started their own small business?",
+     "category": "light"
+    },
+    {
+     "text": "Has {name} ever been on television or radio?",
+     "category": "light"
+    },
+    {
+     "text": "Does {name} prefer to start work early or stay late?",
+     "category": "light"
+    },
+    {
+     "text": "Has {name} ever cooked for a wedding or big event?",
+     "category": "light"
+    }
+   ]
+  },
+  {
+   "slug": "team-challenge",
+   "title": "Team Challenge",
+   "category": "colleagues",
+   "description": "Short problem-solving challenges for teams. Five minutes each, maximum fun.",
+   "instructions": "Split into small teams. Read the challenge, set a timer, then share your answers.",
+   "game_type": "challenge",
+   "is_scored": 0,
+   "timer_seconds": 300,
+   "questions": [
+    {
+     "text": "Design a new office tradition in five minutes. Name it and explain how it works.",
+     "category": "light"
+    },
+    {
+     "text": "List as many uses for a paper clip as you can in two minutes.",
+     "category": "light"
+    },
+    {
+     "text": "Create a 20-word slogan that describes what your team does — no jargon allowed.",
+     "category": "light"
+    },
+    {
+     "text": "Find five things everyone in your team has in common (not work-related!).",
+     "category": "light"
+    },
+    {
+     "text": "Plan a team lunch on a small budget that everyone in the room would enjoy.",
+     "category": "light"
+    },
+    {
+     "text": "Invent a product that would make Monday mornings better. Pitch it in 30 seconds.",
+     "category": "light"
+    },
+    {
+     "text": "Explain your job to a ten-year-old in three sentences.",
+     "category": "light"
+    },
+    {
+     "text": "Build the tallest tower you can using only paper from the printer.",
+     "category": "light"
+    }
+   ]
+  },
+  {
+   "slug": "two-truths-work",
+   "title": "Two Truths and a Lie (Work Edition)",
+   "category": "colleagues",
+   "description": "An easy icebreaker for meetings, onboarding and team days.",
+   "instructions": "Share two true statements and one believable lie on the theme. The team votes.",
+   "game_type": "two_truths",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "Theme: your career journey",
+     "category": "light"
+    },
+    {
+     "text": "Theme: travel",
+     "category": "light"
+    },
+    {
+     "text": "Theme: skills outside work",
+     "category": "light"
+    },
+    {
+     "text": "Theme: your first day at a new job",
+     "category": "light"
+    },
+    {
+     "text": "Theme: hobbies",
+     "category": "light"
+    },
+    {
+     "text": "Theme: where you grew up",
+     "category": "light"
+    },
+    {
+     "text": "Theme: food you love or hate",
+     "category": "light"
+    },
+    {
+     "text": "Theme: anything goes!",
+     "category": "light"
+    }
+   ]
+  },
+  {
+   "slug": "bible-trivia",
+   "title": "Bible Trivia",
+   "category": "faith",
+   "description": "Multiple-choice questions on Bible characters, events and teachings. Great for youth groups.",
+   "instructions": "Read the question and choose an answer before the timer runs out. One point per correct answer.",
+   "game_type": "trivia",
+   "is_scored": 1,
+   "timer_seconds": 30,
+   "questions": [
+    {
+     "text": "Who built the ark?",
+     "options": [
+      "Noah",
+      "Moses",
+      "Abraham",
+      "David"
+     ],
+     "answer": "Noah",
+     "difficulty": "easy",
+     "explanation": "Genesis 6–7",
+     "category": "trivia"
+    },
+    {
+     "text": "According to Genesis, for how many days and nights did it rain during the flood?",
+     "options": [
+      "40",
+      "7",
+      "12",
+      "100"
+     ],
+     "answer": "40",
+     "difficulty": "easy",
+     "explanation": "Genesis 7:12",
+     "category": "trivia"
+    },
+    {
+     "text": "Who was swallowed by a great fish?",
+     "options": [
+      "Jonah",
+      "Elijah",
+      "Peter",
+      "Daniel"
+     ],
+     "answer": "Jonah",
+     "difficulty": "easy",
+     "explanation": "Jonah 1:17",
+     "category": "trivia"
+    },
+    {
+     "text": "Who was Moses' brother, who helped speak for him?",
+     "options": [
+      "Aaron",
+      "Joshua",
+      "Caleb",
+      "Levi"
+     ],
+     "answer": "Aaron",
+     "difficulty": "easy",
+     "explanation": "Exodus 4:14–16",
+     "category": "trivia"
+    },
+    {
+     "text": "In which town was Jesus born?",
+     "options": [
+      "Bethlehem",
+      "Nazareth",
+      "Jerusalem",
+      "Capernaum"
+     ],
+     "answer": "Bethlehem",
+     "difficulty": "easy",
+     "explanation": "Matthew 2:1; Luke 2:4–7",
+     "category": "trivia"
+    },
+    {
+     "text": "Which disciple denied knowing Jesus three times?",
+     "options": [
+      "Peter",
+      "John",
+      "Thomas",
+      "Andrew"
+     ],
+     "answer": "Peter",
+     "difficulty": "easy",
+     "explanation": "Luke 22:54–62",
+     "category": "trivia"
+    },
+    {
+     "text": "Who defeated Goliath?",
+     "options": [
+      "David",
+      "Saul",
+      "Samson",
+      "Jonathan"
+     ],
+     "answer": "David",
+     "difficulty": "easy",
+     "explanation": "1 Samuel 17",
+     "category": "trivia"
+    },
+    {
+     "text": "What is the first book of the Bible?",
+     "options": [
+      "Genesis",
+      "Exodus",
+      "Matthew",
+      "Psalms"
+     ],
+     "answer": "Genesis",
+     "difficulty": "easy",
+     "explanation": null,
+     "category": "trivia"
+    },
+    {
+     "text": "Who was thrown into the lions' den?",
+     "options": [
+      "Daniel",
+      "Joseph",
+      "Jeremiah",
+      "Ezekiel"
+     ],
+     "answer": "Daniel",
+     "difficulty": "easy",
+     "explanation": "Daniel 6",
+     "category": "trivia"
+    },
+    {
+     "text": "At the wedding in Cana, Jesus turned water into…",
+     "options": [
+      "Wine",
+      "Oil",
+      "Milk",
+      "Honey"
+     ],
+     "answer": "Wine",
+     "difficulty": "easy",
+     "explanation": "John 2:1–11",
+     "category": "trivia"
+    },
+    {
+     "text": "Which sea did the Israelites cross when leaving Egypt?",
+     "options": [
+      "The Red Sea",
+      "The Dead Sea",
+      "The Sea of Galilee",
+      "The Mediterranean Sea"
+     ],
+     "answer": "The Red Sea",
+     "difficulty": "easy",
+     "explanation": "Exodus 14",
+     "category": "trivia"
+    },
+    {
+     "text": "How many disciples did Jesus choose as his twelve apostles?",
+     "options": [
+      "12",
+      "7",
+      "10",
+      "70"
+     ],
+     "answer": "12",
+     "difficulty": "easy",
+     "explanation": "Mark 3:13–19",
+     "category": "trivia"
+    },
+    {
+     "text": "Who was the first king of Israel?",
+     "options": [
+      "Saul",
+      "David",
+      "Solomon",
+      "Samuel"
+     ],
+     "answer": "Saul",
+     "difficulty": "medium",
+     "explanation": "1 Samuel 10",
+     "category": "trivia"
+    },
+    {
+     "text": "Which apostle was known as Saul before his conversion?",
+     "options": [
+      "Paul",
+      "Barnabas",
+      "Silas",
+      "Timothy"
+     ],
+     "answer": "Paul",
+     "difficulty": "easy",
+     "explanation": "Acts 9; 13:9",
+     "category": "trivia"
+    },
+    {
+     "text": "In the KJV, what is the shortest verse in the Bible?",
+     "options": [
+      "\"Jesus wept.\"",
+      "\"Pray without ceasing.\"",
+      "\"God is love.\"",
+      "\"Rejoice evermore.\""
+     ],
+     "answer": "\"Jesus wept.\"",
+     "difficulty": "medium",
+     "explanation": "John 11:35",
+     "category": "trivia"
+    },
+    {
+     "text": "Who was sold into slavery by his brothers?",
+     "options": [
+      "Joseph",
+      "Benjamin",
+      "Isaac",
+      "Esau"
+     ],
+     "answer": "Joseph",
+     "difficulty": "easy",
+     "explanation": "Genesis 37",
+     "category": "trivia"
+    },
+    {
+     "text": "What was the name of the garden where Adam and Eve lived?",
+     "options": [
+      "Eden",
+      "Gethsemane",
+      "Goshen",
+      "Canaan"
+     ],
+     "answer": "Eden",
+     "difficulty": "easy",
+     "explanation": "Genesis 2:8",
+     "category": "trivia"
+    },
+    {
+     "text": "Who led the Israelites into the Promised Land after Moses?",
+     "options": [
+      "Joshua",
+      "Aaron",
+      "Gideon",
+      "Caleb"
+     ],
+     "answer": "Joshua",
+     "difficulty": "medium",
+     "explanation": "Joshua 1",
+     "category": "trivia"
+    },
+    {
+     "text": "Which woman was a judge and prophet who led Israel alongside Barak?",
+     "options": [
+      "Deborah",
+      "Miriam",
+      "Hannah",
+      "Rahab"
+     ],
+     "answer": "Deborah",
+     "difficulty": "hard",
+     "explanation": "Judges 4",
+     "category": "trivia"
+    },
+    {
+     "text": "On which mountain did Moses receive the Ten Commandments?",
+     "options": [
+      "Mount Sinai",
+      "Mount Carmel",
+      "Mount of Olives",
+      "Mount Zion"
+     ],
+     "answer": "Mount Sinai",
+     "difficulty": "medium",
+     "explanation": "Exodus 19–20",
+     "category": "trivia"
+    },
+    {
+     "text": "Which tax collector climbed a sycamore tree to see Jesus?",
+     "options": [
+      "Zacchaeus",
+      "Matthew",
+      "Nicodemus",
+      "Bartimaeus"
+     ],
+     "answer": "Zacchaeus",
+     "difficulty": "medium",
+     "explanation": "Luke 19:1–10",
+     "category": "trivia"
+    },
+    {
+     "text": "Who was the mother of Jesus?",
+     "options": [
+      "Mary",
+      "Elizabeth",
+      "Martha",
+      "Anna"
+     ],
+     "answer": "Mary",
+     "difficulty": "easy",
+     "explanation": "Luke 1:26–38",
+     "category": "trivia"
+    }
+   ]
+  },
+  {
+   "slug": "complete-the-verse",
+   "title": "Complete the Bible Verse",
+   "category": "faith",
+   "description": "Read the start of a well-known verse (KJV) and choose how it ends.",
+   "instructions": "Choose the correct ending. Verses are from the King James Version (public domain).",
+   "game_type": "trivia",
+   "is_scored": 1,
+   "timer_seconds": 30,
+   "questions": [
+    {
+     "text": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but…",
+     "options": [
+      "have everlasting life.",
+      "be saved from every trouble.",
+      "walk in the light.",
+      "inherit the earth."
+     ],
+     "answer": "have everlasting life.",
+     "difficulty": "easy",
+     "explanation": "John 3:16 (KJV)",
+     "category": "trivia"
+    },
+    {
+     "text": "The LORD is my shepherd; …",
+     "options": [
+      "I shall not want.",
+      "I will not fear.",
+      "he leadeth me.",
+      "my cup is full."
+     ],
+     "answer": "I shall not want.",
+     "difficulty": "easy",
+     "explanation": "Psalm 23:1 (KJV)",
+     "category": "trivia"
+    },
+    {
+     "text": "Thy word is a lamp unto my feet, …",
+     "options": [
+      "and a light unto my path.",
+      "and a song in my heart.",
+      "and a shield about me.",
+      "and bread for my soul."
+     ],
+     "answer": "and a light unto my path.",
+     "difficulty": "easy",
+     "explanation": "Psalm 119:105 (KJV)",
+     "category": "trivia"
+    },
+    {
+     "text": "I can do all things through Christ…",
+     "options": [
+      "which strengtheneth me.",
+      "who loveth me.",
+      "by faith alone.",
+      "in all my ways."
+     ],
+     "answer": "which strengtheneth me.",
+     "difficulty": "easy",
+     "explanation": "Philippians 4:13 (KJV)",
+     "category": "trivia"
+    },
+    {
+     "text": "Trust in the LORD with all thine heart; …",
+     "options": [
+      "and lean not unto thine own understanding.",
+      "and he shall give thee rest.",
+      "and fear not the morrow.",
+      "and walk in his statutes."
+     ],
+     "answer": "and lean not unto thine own understanding.",
+     "difficulty": "easy",
+     "explanation": "Proverbs 3:5 (KJV)",
+     "category": "trivia"
+    },
+    {
+     "text": "In the beginning God…",
+     "options": [
+      "created the heaven and the earth.",
+      "spoke and there was light.",
+      "formed man of the dust.",
+      "was the Word."
+     ],
+     "answer": "created the heaven and the earth.",
+     "difficulty": "easy",
+     "explanation": "Genesis 1:1 (KJV)",
+     "category": "trivia"
+    },
+    {
+     "text": "Be still, …",
+     "options": [
+      "and know that I am God.",
+      "and wait upon the LORD.",
+      "for the LORD is near.",
+      "and be of good courage."
+     ],
+     "answer": "and know that I am God.",
+     "difficulty": "easy",
+     "explanation": "Psalm 46:10 (KJV)",
+     "category": "trivia"
+    },
+    {
+     "text": "Come unto me, all ye that labour and are heavy laden, …",
+     "options": [
+      "and I will give you rest.",
+      "and ye shall be filled.",
+      "and I will make you whole.",
+      "for my yoke is easy."
+     ],
+     "answer": "and I will give you rest.",
+     "difficulty": "easy",
+     "explanation": "Matthew 11:28 (KJV)",
+     "category": "trivia"
+    },
+    {
+     "text": "Now faith is the substance of things hoped for, …",
+     "options": [
+      "the evidence of things not seen.",
+      "the hope of all the saints.",
+      "the reward of the righteous.",
+      "the beginning of wisdom."
+     ],
+     "answer": "the evidence of things not seen.",
+     "difficulty": "medium",
+     "explanation": "Hebrews 11:1 (KJV)",
+     "category": "trivia"
+    },
+    {
+     "text": "To every thing there is a season, …",
+     "options": [
+      "and a time to every purpose under the heaven.",
+      "and every season passeth away.",
+      "and a reason for every season.",
+      "and the LORD knoweth them all."
+     ],
+     "answer": "and a time to every purpose under the heaven.",
+     "difficulty": "medium",
+     "explanation": "Ecclesiastes 3:1 (KJV)",
+     "category": "trivia"
+    },
+    {
+     "text": "But seek ye first the kingdom of God, and his righteousness; …",
+     "options": [
+      "and all these things shall be added unto you.",
+      "and ye shall find rest for your souls.",
+      "and the door shall be opened.",
+      "and ye shall not want."
+     ],
+     "answer": "and all these things shall be added unto you.",
+     "difficulty": "medium",
+     "explanation": "Matthew 6:33 (KJV)",
+     "category": "trivia"
+    },
+    {
+     "text": "He that loveth not knoweth not God; …",
+     "options": [
+      "for God is love.",
+      "for love is of God.",
+      "for he walketh in darkness.",
+      "for love never faileth."
+     ],
+     "answer": "for God is love.",
+     "difficulty": "medium",
+     "explanation": "1 John 4:8 (KJV)",
+     "category": "trivia"
+    },
+    {
+     "text": "Ye are the light of the world. …",
+     "options": [
+      "A city that is set on an hill cannot be hid.",
+      "Let your light so shine.",
+      "Ye are the salt of the earth.",
+      "The darkness comprehended it not."
+     ],
+     "answer": "A city that is set on an hill cannot be hid.",
+     "difficulty": "medium",
+     "explanation": "Matthew 5:14 (KJV)",
+     "category": "trivia"
+    },
+    {
+     "text": "And we know that all things work together for good…",
+     "options": [
+      "to them that love God.",
+      "to them that wait patiently.",
+      "in the fulness of time.",
+      "for the faithful and the meek."
+     ],
+     "answer": "to them that love God.",
+     "difficulty": "medium",
+     "explanation": "Romans 8:28 (KJV)",
+     "category": "trivia"
+    },
+    {
+     "text": "Jesus saith unto him, I am the way, …",
+     "options": [
+      "the truth, and the life.",
+      "the door, and the light.",
+      "the bread, and the vine.",
+      "the shepherd, and the gate."
+     ],
+     "answer": "the truth, and the life.",
+     "difficulty": "easy",
+     "explanation": "John 14:6 (KJV)",
+     "category": "trivia"
+    },
+    {
+     "text": "This is the day which the LORD hath made; …",
+     "options": [
+      "we will rejoice and be glad in it.",
+      "let all the earth be still.",
+      "give thanks unto the LORD.",
+      "his mercy endureth for ever."
+     ],
+     "answer": "we will rejoice and be glad in it.",
+     "difficulty": "easy",
+     "explanation": "Psalm 118:24 (KJV)",
+     "category": "trivia"
+    },
+    {
+     "text": "Rejoice in the Lord alway: …",
+     "options": [
+      "and again I say, Rejoice.",
+      "for the Lord is at hand.",
+      "let your moderation be known.",
+      "in every thing give thanks."
+     ],
+     "answer": "and again I say, Rejoice.",
+     "difficulty": "medium",
+     "explanation": "Philippians 4:4 (KJV)",
+     "category": "trivia"
+    }
+   ]
+  },
+  {
+   "slug": "who-am-i-bible",
+   "title": "Who Am I? — Bible Edition",
+   "category": "faith",
+   "description": "Read the clues and guess the biblical character.",
+   "instructions": "Read the clue aloud and choose who it describes.",
+   "game_type": "trivia",
+   "is_scored": 1,
+   "timer_seconds": 30,
+   "questions": [
+    {
+     "text": "I am the oldest person recorded in the Bible, living 969 years. My grandson built the ark. Who am I?",
+     "options": [
+      "Methuselah",
+      "Enoch",
+      "Lamech",
+      "Adam"
+     ],
+     "answer": "Methuselah",
+     "difficulty": "hard",
+     "explanation": "Genesis 5:21–29",
+     "category": "trivia"
+    },
+    {
+     "text": "I was a shepherd boy and a musician who later became king. I once faced a giant with a sling. Who am I?",
+     "options": [
+      "David",
+      "Saul",
+      "Gideon",
+      "Samuel"
+     ],
+     "answer": "David",
+     "difficulty": "easy",
+     "explanation": "1 Samuel 16–17",
+     "category": "trivia"
+    },
+    {
+     "text": "I was a tax collector who became one of the twelve, and a Gospel is named after me. Who am I?",
+     "options": [
+      "Matthew",
+      "Zacchaeus",
+      "Luke",
+      "Mark"
+     ],
+     "answer": "Matthew",
+     "difficulty": "easy",
+     "explanation": "Matthew 9:9",
+     "category": "trivia"
+    },
+    {
+     "text": "I left my homeland to stay with my mother-in-law, promising to go wherever she went. Who am I?",
+     "options": [
+      "Ruth",
+      "Naomi",
+      "Esther",
+      "Rebekah"
+     ],
+     "answer": "Ruth",
+     "difficulty": "easy",
+     "explanation": "Ruth 1:16",
+     "category": "trivia"
+    },
+    {
+     "text": "My great strength was tied to a vow — as long as my hair was not cut. Who am I?",
+     "options": [
+      "Samson",
+      "Gideon",
+      "Goliath",
+      "Absalom"
+     ],
+     "answer": "Samson",
+     "difficulty": "easy",
+     "explanation": "Judges 13–16",
+     "category": "trivia"
+    },
+    {
+     "text": "I would not believe Jesus had risen until I saw and touched his wounds. Who am I?",
+     "options": [
+      "Thomas",
+      "Philip",
+      "Peter",
+      "Nathanael"
+     ],
+     "answer": "Thomas",
+     "difficulty": "easy",
+     "explanation": "John 20:24–29",
+     "category": "trivia"
+    },
+    {
+     "text": "I was fed by ravens, faced the prophets of Baal, and was taken up to heaven in a whirlwind. Who am I?",
+     "options": [
+      "Elijah",
+      "Elisha",
+      "Isaiah",
+      "Jeremiah"
+     ],
+     "answer": "Elijah",
+     "difficulty": "medium",
+     "explanation": "1 Kings 17–18; 2 Kings 2",
+     "category": "trivia"
+    },
+    {
+     "text": "I became queen of Persia and risked my life to save my people. Who am I?",
+     "options": [
+      "Esther",
+      "Ruth",
+      "Deborah",
+      "Bathsheba"
+     ],
+     "answer": "Esther",
+     "difficulty": "easy",
+     "explanation": "Esther 4–7",
+     "category": "trivia"
+    },
+    {
+     "text": "As a baby I was hidden in a basket among the reeds of the Nile. Who am I?",
+     "options": [
+      "Moses",
+      "Joseph",
+      "Samuel",
+      "Isaac"
+     ],
+     "answer": "Moses",
+     "difficulty": "easy",
+     "explanation": "Exodus 2",
+     "category": "trivia"
+    },
+    {
+     "text": "I sat listening at Jesus’ feet while my sister served in the kitchen. Who am I?",
+     "options": [
+      "Mary of Bethany",
+      "Martha",
+      "Mary Magdalene",
+      "Lydia"
+     ],
+     "answer": "Mary of Bethany",
+     "difficulty": "medium",
+     "explanation": "Luke 10:38–42",
+     "category": "trivia"
+    },
+    {
+     "text": "I was a seller of purple cloth who opened my home to Paul in Philippi. Who am I?",
+     "options": [
+      "Lydia",
+      "Priscilla",
+      "Dorcas",
+      "Phoebe"
+     ],
+     "answer": "Lydia",
+     "difficulty": "hard",
+     "explanation": "Acts 16:14–15",
+     "category": "trivia"
+    },
+    {
+     "text": "I persecuted the early church until a light blinded me on the road to Damascus. Who am I?",
+     "options": [
+      "Paul",
+      "Barnabas",
+      "Stephen",
+      "Silas"
+     ],
+     "answer": "Paul",
+     "difficulty": "easy",
+     "explanation": "Acts 9",
+     "category": "trivia"
+    },
+    {
+     "text": "I had twelve sons, and my name was changed after I wrestled through the night. Who am I?",
+     "options": [
+      "Jacob",
+      "Abraham",
+      "Isaac",
+      "Joseph"
+     ],
+     "answer": "Jacob",
+     "difficulty": "medium",
+     "explanation": "Genesis 32:24–28",
+     "category": "trivia"
+    },
+    {
+     "text": "In John’s Gospel, I was the first to see Jesus after he rose, near the empty tomb. Who am I?",
+     "options": [
+      "Mary Magdalene",
+      "Peter",
+      "Martha",
+      "Salome"
+     ],
+     "answer": "Mary Magdalene",
+     "difficulty": "medium",
+     "explanation": "John 20:11–18",
+     "category": "trivia"
+    },
+    {
+     "text": "After returning from exile, I led the rebuilding of Jerusalem’s wall in 52 days. Who am I?",
+     "options": [
+      "Nehemiah",
+      "Ezra",
+      "Zerubbabel",
+      "Haggai"
+     ],
+     "answer": "Nehemiah",
+     "difficulty": "hard",
+     "explanation": "Nehemiah 6:15",
+     "category": "trivia"
+    },
+    {
+     "text": "I laughed when I heard I would have a son in my old age. Who am I?",
+     "options": [
+      "Sarah",
+      "Hannah",
+      "Elizabeth",
+      "Rachel"
+     ],
+     "answer": "Sarah",
+     "difficulty": "medium",
+     "explanation": "Genesis 18:10–15",
+     "category": "trivia"
+    }
+   ]
+  },
+  {
+   "slug": "bible-knowledge-challenge",
+   "title": "Bible Knowledge Challenge",
+   "category": "faith",
+   "description": "Tougher questions on Bible history, books, people and teachings.",
+   "instructions": "For confident players. Choose the best answer — explanations follow each question.",
+   "game_type": "trivia",
+   "is_scored": 1,
+   "timer_seconds": 30,
+   "questions": [
+    {
+     "text": "Which book comes directly after the four Gospels?",
+     "options": [
+      "Acts",
+      "Romans",
+      "Revelation",
+      "Hebrews"
+     ],
+     "answer": "Acts",
+     "difficulty": "easy",
+     "explanation": null,
+     "category": "trivia"
+    },
+    {
+     "text": "Which book of the Bible has the most chapters?",
+     "options": [
+      "Psalms",
+      "Isaiah",
+      "Genesis",
+      "Jeremiah"
+     ],
+     "answer": "Psalms",
+     "difficulty": "medium",
+     "explanation": "Psalms has 150 chapters.",
+     "category": "trivia"
+    },
+    {
+     "text": "Which Gospel is NOT one of the three \"synoptic\" Gospels?",
+     "options": [
+      "John",
+      "Matthew",
+      "Mark",
+      "Luke"
+     ],
+     "answer": "John",
+     "difficulty": "medium",
+     "explanation": null,
+     "category": "trivia"
+    },
+    {
+     "text": "How many books are in the New Testament?",
+     "options": [
+      "27",
+      "24",
+      "39",
+      "66"
+     ],
+     "answer": "27",
+     "difficulty": "medium",
+     "explanation": "Catholic, Orthodox and Protestant Bibles all share the same 27 New Testament books.",
+     "category": "trivia"
+    },
+    {
+     "text": "Which prophet challenged the prophets of Baal on Mount Carmel?",
+     "options": [
+      "Elijah",
+      "Elisha",
+      "Jonah",
+      "Amos"
+     ],
+     "answer": "Elijah",
+     "difficulty": "medium",
+     "explanation": "1 Kings 18",
+     "category": "trivia"
+    },
+    {
+     "text": "What was Peter’s work before he followed Jesus?",
+     "options": [
+      "Fisherman",
+      "Tax collector",
+      "Carpenter",
+      "Tentmaker"
+     ],
+     "answer": "Fisherman",
+     "difficulty": "easy",
+     "explanation": "Matthew 4:18",
+     "category": "trivia"
+    },
+    {
+     "text": "Which city’s walls fell after the Israelites marched around it?",
+     "options": [
+      "Jericho",
+      "Jerusalem",
+      "Babylon",
+      "Nineveh"
+     ],
+     "answer": "Jericho",
+     "difficulty": "easy",
+     "explanation": "Joshua 6",
+     "category": "trivia"
+    },
+    {
+     "text": "Who was Ruth’s mother-in-law?",
+     "options": [
+      "Naomi",
+      "Orpah",
+      "Leah",
+      "Hannah"
+     ],
+     "answer": "Naomi",
+     "difficulty": "medium",
+     "explanation": "Ruth 1",
+     "category": "trivia"
+    },
+    {
+     "text": "Who was chosen to replace Judas Iscariot among the apostles?",
+     "options": [
+      "Matthias",
+      "Barnabas",
+      "Stephen",
+      "Silas"
+     ],
+     "answer": "Matthias",
+     "difficulty": "hard",
+     "explanation": "Acts 1:26",
+     "category": "trivia"
+    },
+    {
+     "text": "Who interpreted Pharaoh’s dreams about cows and grain?",
+     "options": [
+      "Joseph",
+      "Daniel",
+      "Moses",
+      "Jacob"
+     ],
+     "answer": "Joseph",
+     "difficulty": "easy",
+     "explanation": "Genesis 41",
+     "category": "trivia"
+    },
+    {
+     "text": "Which son of David was known for his wisdom and built the temple?",
+     "options": [
+      "Solomon",
+      "Absalom",
+      "Nathan",
+      "Rehoboam"
+     ],
+     "answer": "Solomon",
+     "difficulty": "easy",
+     "explanation": "1 Kings 3; 6",
+     "category": "trivia"
+    },
+    {
+     "text": "Who was the father of John the Baptist?",
+     "options": [
+      "Zechariah",
+      "Joseph",
+      "Simeon",
+      "Joachim"
+     ],
+     "answer": "Zechariah",
+     "difficulty": "hard",
+     "explanation": "Luke 1:5–13",
+     "category": "trivia"
+    },
+    {
+     "text": "How many plagues were sent on Egypt in Exodus?",
+     "options": [
+      "10",
+      "7",
+      "12",
+      "3"
+     ],
+     "answer": "10",
+     "difficulty": "easy",
+     "explanation": "Exodus 7–12",
+     "category": "trivia"
+    },
+    {
+     "text": "In which language was most of the New Testament first written?",
+     "options": [
+      "Greek",
+      "Hebrew",
+      "Latin",
+      "Aramaic"
+     ],
+     "answer": "Greek",
+     "difficulty": "medium",
+     "explanation": null,
+     "category": "trivia"
+    },
+    {
+     "text": "In which language was most of the Old Testament first written?",
+     "options": [
+      "Hebrew",
+      "Greek",
+      "Latin",
+      "Arabic"
+     ],
+     "answer": "Hebrew",
+     "difficulty": "medium",
+     "explanation": "A few passages, such as parts of Daniel and Ezra, are in Aramaic.",
+     "category": "trivia"
+    },
+    {
+     "text": "On which island was John when he received the visions in Revelation?",
+     "options": [
+      "Patmos",
+      "Crete",
+      "Malta",
+      "Cyprus"
+     ],
+     "answer": "Patmos",
+     "difficulty": "hard",
+     "explanation": "Revelation 1:9",
+     "category": "trivia"
+    },
+    {
+     "text": "In the parable of the Good Samaritan, the traveller was going from Jerusalem to…",
+     "options": [
+      "Jericho",
+      "Bethany",
+      "Samaria",
+      "Damascus"
+     ],
+     "answer": "Jericho",
+     "difficulty": "medium",
+     "explanation": "Luke 10:30",
+     "category": "trivia"
+    },
+    {
+     "text": "What is the last book of the Bible?",
+     "options": [
+      "Revelation",
+      "Jude",
+      "Malachi",
+      "Acts"
+     ],
+     "answer": "Revelation",
+     "difficulty": "easy",
+     "explanation": null,
+     "category": "trivia"
+    }
+   ]
+  },
+  {
+   "slug": "faith-conversations",
+   "title": "Faith Conversations",
+   "category": "faith",
+   "description": "Questions about faith, growth and Christian living for honest fellowship.",
+   "instructions": "Share as much or as little as you like. Listen well and encourage one another.",
+   "game_type": "conversation",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "How has your faith journey been recently?",
+     "category": "personal"
+    },
+    {
+     "text": "What has God been teaching you lately?",
+     "category": "deep"
+    },
+    {
+     "text": "Which Bible passage has meant the most to you this year?",
+     "category": "personal"
+    },
+    {
+     "text": "Who has helped shape your faith, and how?",
+     "category": "personal"
+    },
+    {
+     "text": "When have you felt God close during a hard season?",
+     "category": "deep"
+    },
+    {
+     "text": "What does rest look like for you as a Christian?",
+     "category": "light"
+    },
+    {
+     "text": "What is one question about faith you are still thinking about?",
+     "category": "deep"
+    },
+    {
+     "text": "How do you like to pray — morning, evening, walking, writing?",
+     "category": "light"
+    },
+    {
+     "text": "What is a small way you can serve someone this week?",
+     "category": "light"
+    },
+    {
+     "text": "What does a good church community look like to you?",
+     "category": "personal"
+    },
+    {
+     "text": "Which Bible character do you relate to most, and why?",
+     "category": "light"
+    },
+    {
+     "text": "What has gratitude changed in your life?",
+     "category": "personal"
+    },
+    {
+     "text": "Is there anything you would like us to pray about together?",
+     "category": "deep"
+    }
+   ]
+  },
+  {
+   "slug": "guess-the-worship-song",
+   "title": "Guess the Worship Song",
+   "category": "faith",
+   "description": "Original clues about classic public-domain hymns. Guess the title — then sing it together if you like!",
+   "instructions": "Read the clue and choose the hymn. Clues describe the song’s story — no lyrics are shown.",
+   "game_type": "trivia",
+   "is_scored": 1,
+   "timer_seconds": 30,
+   "questions": [
+    {
+     "text": "Written in the 1700s by a former slave-ship captain who became a minister, this hymn is about undeserved mercy.",
+     "options": [
+      "Amazing Grace",
+      "Rock of Ages",
+      "Blessed Assurance",
+      "Holy, Holy, Holy"
+     ],
+     "answer": "Amazing Grace",
+     "difficulty": "easy",
+     "explanation": "John Newton, 1779",
+     "category": "trivia"
+    },
+    {
+     "text": "Written after the author’s four daughters were lost at sea in 1873, this hymn speaks of peace in deep sorrow.",
+     "options": [
+      "It Is Well with My Soul",
+      "Abide with Me",
+      "Amazing Grace",
+      "Be Thou My Vision"
+     ],
+     "answer": "It Is Well with My Soul",
+     "difficulty": "medium",
+     "explanation": "Horatio Spafford",
+     "category": "trivia"
+    },
+    {
+     "text": "A 1500s hymn by Martin Luther describing God as a strong, protecting stronghold.",
+     "options": [
+      "A Mighty Fortress Is Our God",
+      "Rock of Ages",
+      "Holy, Holy, Holy",
+      "Come Thou Fount of Every Blessing"
+     ],
+     "answer": "A Mighty Fortress Is Our God",
+     "difficulty": "easy",
+     "explanation": null,
+     "category": "trivia"
+    },
+    {
+     "text": "This hymn of praise is sung to the melody of Beethoven’s \"Ode to Joy\".",
+     "options": [
+      "Joyful, Joyful, We Adore Thee",
+      "Joy to the World",
+      "Holy, Holy, Holy",
+      "Blessed Assurance"
+     ],
+     "answer": "Joyful, Joyful, We Adore Thee",
+     "difficulty": "medium",
+     "explanation": "Words by Henry van Dyke, 1907",
+     "category": "trivia"
+    },
+    {
+     "text": "An ancient Irish prayer, later translated into a hymn, asking God to be the singer’s guide and wisdom.",
+     "options": [
+      "Be Thou My Vision",
+      "It Is Well with My Soul",
+      "Abide with Me",
+      "Amazing Grace"
+     ],
+     "answer": "Be Thou My Vision",
+     "difficulty": "medium",
+     "explanation": null,
+     "category": "trivia"
+    },
+    {
+     "text": "Written by Fanny Crosby, who was blind from infancy, it celebrates the confidence of belonging to Jesus.",
+     "options": [
+      "Blessed Assurance",
+      "What a Friend We Have in Jesus",
+      "Rock of Ages",
+      "Joy to the World"
+     ],
+     "answer": "Blessed Assurance",
+     "difficulty": "medium",
+     "explanation": "1873",
+     "category": "trivia"
+    },
+    {
+     "text": "A Christmas carol first performed in a small Austrian village church in 1818, accompanied by guitar.",
+     "options": [
+      "Silent Night",
+      "Joy to the World",
+      "O Come, All Ye Faithful",
+      "Hark! The Herald Angels Sing"
+     ],
+     "answer": "Silent Night",
+     "difficulty": "easy",
+     "explanation": "Oberndorf, Austria",
+     "category": "trivia"
+    },
+    {
+     "text": "Written by Reginald Heber in 1826 for Trinity Sunday, it praises God’s holiness three times over.",
+     "options": [
+      "Holy, Holy, Holy",
+      "A Mighty Fortress Is Our God",
+      "Abide with Me",
+      "Be Thou My Vision"
+     ],
+     "answer": "Holy, Holy, Holy",
+     "difficulty": "medium",
+     "explanation": null,
+     "category": "trivia"
+    },
+    {
+     "text": "Joseph Scriven wrote this to comfort his mother, encouraging believers to bring every burden to God in prayer.",
+     "options": [
+      "What a Friend We Have in Jesus",
+      "Blessed Assurance",
+      "It Is Well with My Soul",
+      "Amazing Grace"
+     ],
+     "answer": "What a Friend We Have in Jesus",
+     "difficulty": "medium",
+     "explanation": "c. 1855",
+     "category": "trivia"
+    },
+    {
+     "text": "Written by Augustus Toplady in the 1700s, its title pictures a split rock as a place of shelter.",
+     "options": [
+      "Rock of Ages",
+      "A Mighty Fortress Is Our God",
+      "Holy, Holy, Holy",
+      "Be Thou My Vision"
+     ],
+     "answer": "Rock of Ages",
+     "difficulty": "easy",
+     "explanation": null,
+     "category": "trivia"
+    },
+    {
+     "text": "Written by Isaac Watts in 1719 from Psalm 98, it is sung at Christmas though written about Christ’s reign.",
+     "options": [
+      "Joy to the World",
+      "Silent Night",
+      "O Come, All Ye Faithful",
+      "Joyful, Joyful, We Adore Thee"
+     ],
+     "answer": "Joy to the World",
+     "difficulty": "medium",
+     "explanation": null,
+     "category": "trivia"
+    },
+    {
+     "text": "Written by a young Robert Robinson in the 1750s, it calls on the source of every blessing to inspire the singer.",
+     "options": [
+      "Come Thou Fount of Every Blessing",
+      "Blessed Assurance",
+      "Be Thou My Vision",
+      "Abide with Me"
+     ],
+     "answer": "Come Thou Fount of Every Blessing",
+     "difficulty": "hard",
+     "explanation": null,
+     "category": "trivia"
+    }
+   ]
+  },
+  {
+   "slug": "biblical-would-you-rather",
+   "title": "Biblical Would You Rather?",
+   "category": "faith",
+   "description": "Respectful, thought-provoking choices inspired by Bible stories.",
+   "instructions": "Choose an option and share the reason behind your choice.",
+   "game_type": "would_you_rather",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "Walk on water with Peter — or — See the Red Sea part with Moses?",
+     "options": [
+      "Walk on water with Peter",
+      "See the Red Sea part with Moses"
+     ],
+     "category": "light"
+    },
+    {
+     "text": "Hear the Sermon on the Mount in person — or — Be at the wedding in Cana?",
+     "options": [
+      "Hear the Sermon on the Mount in person",
+      "Be at the wedding in Cana"
+     ],
+     "category": "light"
+    },
+    {
+     "text": "Spend a day with David the shepherd boy — or — Spend a day with Solomon the wise king?",
+     "options": [
+      "Spend a day with David the shepherd boy",
+      "Spend a day with Solomon the wise king"
+     ],
+     "category": "light"
+    },
+    {
+     "text": "Travel with Paul on a missionary journey — or — Sail with Noah on the ark?",
+     "options": [
+      "Travel with Paul on a missionary journey",
+      "Sail with Noah on the ark"
+     ],
+     "category": "funny"
+    },
+    {
+     "text": "Have the courage of Esther — or — Have the faithfulness of Ruth?",
+     "options": [
+      "Have the courage of Esther",
+      "Have the faithfulness of Ruth"
+     ],
+     "category": "personal"
+    },
+    {
+     "text": "Be in the crowd fed with five loaves and two fish — or — Be at the empty tomb on the first Easter morning?",
+     "options": [
+      "Be in the crowd fed with five loaves and two fish",
+      "Be at the empty tomb on the first Easter morning"
+     ],
+     "category": "personal"
+    },
+    {
+     "text": "Live in the Garden of Eden for a week — or — Spend a week in the early church in Acts?",
+     "options": [
+      "Live in the Garden of Eden for a week",
+      "Spend a week in the early church in Acts"
+     ],
+     "category": "light"
+    },
+    {
+     "text": "Ask Moses one question — or — Ask Mary one question?",
+     "options": [
+      "Ask Moses one question",
+      "Ask Mary one question"
+     ],
+     "category": "personal"
+    },
+    {
+     "text": "Have Daniel’s discipline in prayer — or — Have Nehemiah’s gift for building and organising?",
+     "options": [
+      "Have Daniel’s discipline in prayer",
+      "Have Nehemiah’s gift for building and organising"
+     ],
+     "category": "personal"
+    },
+    {
+     "text": "Eat manna for a month — or — Eat locusts and wild honey for a week?",
+     "options": [
+      "Eat manna for a month",
+      "Eat locusts and wild honey for a week"
+     ],
+     "category": "funny"
+    }
+   ]
+  },
+  {
+   "slug": "prayer-partners",
+   "title": "Prayer Partners",
+   "category": "faith",
+   "description": "Voluntarily share prayer requests and encourage one another. Never scored, never ranked.",
+   "instructions": "Share only what you are comfortable sharing. Requests stay within this session and are never scored.",
+   "game_type": "prayer",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "Is there something on your heart that you would like prayer for this week?",
+     "category": "light"
+    },
+    {
+     "text": "Who in your life would you like us to pray for (no names needed)?",
+     "category": "light"
+    },
+    {
+     "text": "What is something you are thanking God for right now?",
+     "category": "light"
+    },
+    {
+     "text": "Is there a decision you are facing that you would like wisdom for?",
+     "category": "light"
+    },
+    {
+     "text": "How can we encourage you this week?",
+     "category": "light"
+    },
+    {
+     "text": "What is one way you would like to grow spiritually this month?",
+     "category": "light"
+    }
+   ]
+  },
+  {
+   "slug": "biblical-story-challenge",
+   "title": "Biblical Story Challenge",
+   "category": "faith",
+   "description": "Players take turns retelling or continuing a Bible story in their own words.",
+   "instructions": "Each player tells the next part of the story in a sentence or two. Help each other if someone gets stuck!",
+   "game_type": "story",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "Tell the story of Noah, starting from God’s instruction to build an ark.",
+     "category": "light"
+    },
+    {
+     "text": "Tell the story of David and Goliath, starting with David arriving at the battlefield.",
+     "category": "light"
+    },
+    {
+     "text": "Tell the story of Jonah, starting when God asks him to go to Nineveh.",
+     "category": "light"
+    },
+    {
+     "text": "Tell the story of the Good Samaritan, starting with the traveller on the road.",
+     "category": "light"
+    },
+    {
+     "text": "Tell the story of Joseph, starting with his special coat.",
+     "category": "light"
+    },
+    {
+     "text": "Tell the story of the Prodigal Son, starting when the younger son asks for his inheritance.",
+     "category": "light"
+    },
+    {
+     "text": "Tell the story of Daniel in the lions’ den, starting with the king’s new law.",
+     "category": "light"
+    },
+    {
+     "text": "Tell the story of Jesus calming the storm, starting with the disciples in the boat.",
+     "category": "light"
+    },
+    {
+     "text": "Tell the story of Ruth and Naomi, starting with their journey to Bethlehem.",
+     "category": "light"
+    },
+    {
+     "text": "Tell the story of the feeding of the five thousand, starting with a hungry crowd.",
+     "category": "light"
+    }
+   ]
+  },
+  {
+   "slug": "gratitude-circle",
+   "title": "Gratitude Circle",
+   "category": "faith",
+   "description": "Everyone voluntarily shares something they are grateful for. A beautiful way to close a meeting.",
+   "instructions": "Go round the circle. Share as briefly or deeply as you like — or simply pass.",
+   "game_type": "gratitude",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "Something I am grateful for today is…",
+     "category": "light"
+    },
+    {
+     "text": "A person I am thankful for this week is…",
+     "category": "light"
+    },
+    {
+     "text": "A prayer that was answered recently is…",
+     "category": "light"
+    },
+    {
+     "text": "Something small that brought me joy this week was…",
+     "category": "light"
+    },
+    {
+     "text": "A lesson I am grateful to have learned is…",
+     "category": "light"
+    },
+    {
+     "text": "Something about this group I am thankful for is…",
+     "category": "light"
+    },
+    {
+     "text": "A hard thing that turned into a blessing was…",
+     "category": "light"
+    },
+    {
+     "text": "Something in creation that amazes me is…",
+     "category": "light"
+    },
+    {
+     "text": "A verse or word that encouraged me recently is…",
+     "category": "light"
+    },
+    {
+     "text": "Someone who showed me kindness lately was…",
+     "category": "light"
+    }
+   ]
+  }
+ ],
+ "starters": {
+  "any": {
+   "light": [
+    "Hey! I was just thinking about you. How has your week been?",
+    "What is something good that happened to you recently?",
+    "I saw something today that reminded me of you — how are you doing?",
+    "Any plans for the weekend?",
+    "What are you looking forward to this month?"
+   ],
+   "meaningful": [
+    "How are you really doing lately?",
+    "What has been on your mind this week?",
+    "Is there anything you are working through that I could support you with?",
+    "I don’t say it enough, but I’m grateful for you. How are things?"
+   ]
+  },
+  "family": {
+   "light": [
+    "How is everyone at home?",
+    "What did you have for dinner today? I need ideas!",
+    "Do you remember the recipe for that dish we used to have on Sundays?",
+    "Any family news I have missed?"
+   ],
+   "meaningful": [
+    "What’s one childhood memory you still think about?",
+    "How has your week really been?",
+    "What’s something you wish we did together more often?",
+    "Is there anything you would like help with at the moment?"
+   ]
+  },
+  "friends": {
+   "light": [
+    "What’s something exciting happening in your life?",
+    "If we had an entire free weekend, what would we do?",
+    "Seen any good films or series lately?",
+    "We should catch up soon — when are you free?"
+   ],
+   "meaningful": [
+    "Remember that time we… I was just laughing about it. How are you?",
+    "What has been the best and hardest part of your month?",
+    "I miss our long conversations. What’s been going on with you?"
+   ]
+  },
+  "couples": {
+   "light": [
+    "What’s one experience you’d love us to have together?",
+    "Date night idea: you pick the place, I pick the dessert?",
+    "What made you smile today?"
+   ],
+   "meaningful": [
+    "What’s something I could do this week to make you feel appreciated?",
+    "What is one thing you think we should do more often?",
+    "How are you feeling about us lately?"
+   ]
+  },
+  "colleagues": {
+   "light": [
+    "How is that project you were working on progressing?",
+    "What’s something interesting you’ve learned recently?",
+    "Coffee sometime this week?"
+   ],
+   "meaningful": [
+    "What skill are you currently trying to improve?",
+    "How are you finding the workload lately?",
+    "Is there anything I can help with on your side?"
+   ]
+  },
+  "faith": {
+   "light": [
+    "How was the service on Sunday for you?",
+    "Any verse that stood out to you this week?",
+    "Would you like to join us for Bible study this week?"
+   ],
+   "meaningful": [
+    "How has your faith journey been recently?",
+    "What has God been teaching you lately?",
+    "Is there anything you’d like us to pray about together?"
+   ]
+  }
+ }
+}

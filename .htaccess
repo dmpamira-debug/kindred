@@ -1,0 +1,14 @@
+# Kindred — when this project folder itself is the web root or sits in htdocs (XAMPP), send every request
+# into public/. Nothing outside public/ (app code, .env, storage) can be fetched from the web.
+# Better still on cPanel: point the domain's document root at the public/ folder.
+Options -Indexes -MultiViews
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^public/ - [L]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
