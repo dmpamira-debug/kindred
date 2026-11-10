@@ -27,7 +27,14 @@
   --green-soft: var(--surface-2);
   --danger: var(--ink);
   --danger-soft: var(--surface-2);
-  --focus: var(--ink);
+  --focus: var(--taupe);
+
+  /* Taupe: the one accent colour, used sparingly (active states, rings, switches, scrollbars, focus). */
+  --taupe: #7D6B5A;        /* 5.3:1 on white */
+  --taupe-strong: #5E4F42;
+  --taupe-soft: #EFE8E1;
+  --taupe-line: #CDBFB1;
+  --on-taupe: #FFFFFF;
 
   --font-display: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -73,6 +80,7 @@
   --ink: #FFFFFF; --ink-2: #D1D1D1; --ink-3: #ADADAD; --line: #333333; --line-strong: #FFFFFF;
   --primary-hover: #E0E0E0;
   --shadow-2: 0 10px 30px -12px rgba(0, 0, 0, 0.9); --shadow-3: 0 24px 60px -20px rgba(0, 0, 0, 1);
+  --taupe: #BBA794; --taupe-strong: #D4C3B2; --taupe-soft: #2A231D; --taupe-line: #5A4D41; --on-taupe: #000000;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -81,12 +89,14 @@
     --ink: #FFFFFF; --ink-2: #D1D1D1; --ink-3: #ADADAD; --line: #333333; --line-strong: #FFFFFF;
     --primary-hover: #E0E0E0;
     --shadow-2: 0 10px 30px -12px rgba(0, 0, 0, 0.9); --shadow-3: 0 24px 60px -20px rgba(0, 0, 0, 1);
+    --taupe: #BBA794; --taupe-strong: #D4C3B2; --taupe-soft: #2A231D; --taupe-line: #5A4D41; --on-taupe: #000000;
     color-scheme: dark;
   }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { font-size: 15px; -webkit-text-size-adjust: 100%; }
+html { font-size: 15px; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+img, svg, video { max-width: 100%; }
 html.large-text { font-size: 18px; }
 body {
   margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);

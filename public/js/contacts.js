@@ -2,7 +2,7 @@
 import { api, qs } from './api.js';
 import { initShell } from './shell.js';
 import { icon } from './icons.js';
-import { photo } from './photos.js';
+import { banner } from './photos.js';
 import {
   $, esc, avatar, ago, loadingHtml, errorHtml, emptyHtml, openModal, toast, toastError, busy, params, formData, showErrors, FREQUENCIES, KIND_LABELS, confirmDialog,
 } from './ui.js';
@@ -191,7 +191,7 @@ function importDialog() {
 async function init() {
   const app = $('#app');
   app.innerHTML = `
-    <div class="page-banner scrim-bottom">${photo('community', { eager: true })}<p class="banner-text"><strong>Your people</strong><span>Only you can see this list</span></p></div>
+    <div class="page-banner scrim-bottom">${banner('community')}<p class="banner-text"><strong>Your people</strong><span>Only you can see this list</span></p></div>
     <header class="page-head">
       <div><h1>People</h1><p>Everyone you’d like to stay close to. Only you can see this list.</p></div>
       <div class="page-actions">

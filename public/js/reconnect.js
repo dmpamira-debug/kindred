@@ -2,7 +2,7 @@
 import { api } from './api.js';
 import { initShell } from './shell.js';
 import { icon } from './icons.js';
-import { photo } from './photos.js';
+import { banner } from './photos.js';
 import { $, esc, ymdParts, inDays, fmtDateTime, loadingHtml, errorHtml, emptyHtml, toast, toastError, busy, attachMenu, confirmDialog, fmtYmd } from './ui.js';
 import { noteHtml, wireNotes } from './suggestions.js';
 import { reminderForm, dateForm, REMINDER_TYPES } from './forms.js';
@@ -125,7 +125,7 @@ async function loadAvailability() {
 
 async function init() {
   $('#app').innerHTML = `
-    <div class="page-banner scrim-bottom">${photo('family-2', { eager: true })}<p class="banner-text"><strong>Stay close</strong><span>Who to reach out to, reminders and dates</span></p></div>
+    <div class="page-banner scrim-bottom">${banner('family-2')}<p class="banner-text"><strong>Stay close</strong><span>Who to reach out to, reminders and dates</span></p></div>
     <header class="page-head">
       <div><h1>Reach out</h1><p>Who to reach out to, your reminders, and dates coming up.</p></div>
       <div class="page-actions">

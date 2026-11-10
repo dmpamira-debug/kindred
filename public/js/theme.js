@@ -22,5 +22,9 @@
     ['ready', 'finished', 'updateCallbackDone'].forEach(function (k) { if (vt[k] && vt[k].catch) vt[k].catch(function () {}); });
   }
   window.addEventListener('pagereveal', quiet);
-  window.addEventListener('pageswap', quiet);
+  // A page that redirects straight away (signed in → dashboard) shouldn't animate at all.
+  window.addEventListener('pageswap', function (e) {
+    quiet(e);
+    if (e.viewTransition && performance.now() < 1500 && e.viewTransition.skipTransition) e.viewTransition.skipTransition();
+  });
 })();

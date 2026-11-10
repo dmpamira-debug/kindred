@@ -4,7 +4,7 @@ import { initShell, ctx } from './shell.js';
 import { icon } from './icons.js';
 import { $, esc, loadingHtml, errorHtml, emptyHtml, toast, toastError, copyText, params, KIND_LABELS, KIND_ICONS, fmtDate, busy, openModal, formData, showErrors } from './ui.js';
 import { getContacts, reachOut } from './forms.js';
-import { photo, kindPhoto } from './photos.js';
+import { photo, kindPhoto, banner } from './photos.js';
 
 const CAT_PHOTO = { '': 'friends-2', family: 'family-2', friends: 'friends', couples: 'couples-2', colleagues: 'colleagues-2', faith: 'faith' };
 const CAT_TEXT = { '': 'Every game', family: 'Around the table', friends: 'Laughs and real talk', couples: 'Just the two of you', colleagues: 'Break the ice', faith: 'Bible trivia & fellowship' };
@@ -187,7 +187,7 @@ function show() {
 
 function init() {
   $('#app').innerHTML = `
-    <div class="page-banner scrim-bottom">${photo('friends-2', { eager: true })}<p class="banner-text"><strong>Talk &amp; Play</strong><span>Something to say, or a game to play together</span></p></div>
+    <div class="page-banner scrim-bottom">${banner('friends-2')}<p class="banner-text"><strong>Talk &amp; Play</strong><span>Something to say, or a game to play together</span></p></div>
     <header class="page-head"><div><h1>Talk &amp; Play</h1><p>Get an idea for what to say, or pick a game to play together.</p></div></header>
     ${tabs()}<div id="panel" role="tabpanel"></div>`;
   $('.tabs').addEventListener('click', (e) => {

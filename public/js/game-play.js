@@ -4,7 +4,7 @@ import { initShell, ctx } from './shell.js';
 import { icon } from './icons.js';
 import { $, esc, illustration, loadingHtml, errorHtml, emptyHtml, toast, toastError, params, busy, openModal, showErrors, formData } from './ui.js';
 import { getContacts } from './forms.js';
-import { photo, kindPhoto } from './photos.js';
+import { kindPhoto, banner } from './photos.js';
 
 const slug = params().get('slug');
 const mood = params().get('mood');
@@ -44,7 +44,7 @@ async function setup() {
   if (!S.players.length) S.players = [me];
   app.innerHTML = `
     <div class="stage">
-      <header class="page-banner scrim-bottom">${photo(kindPhoto(g.category || category || 'friends', g.id || 0), { eager: true })}<a class="cover-back" href="games.html#games" aria-label="Back to all games">${icon('back')}</a><div class="banner-text"><h1 style="color:#fff;margin:0 0 4px;font-size:clamp(1.4rem,3.4vw,2.4rem);font-weight:800">${esc(g.title)}</h1><span>${esc(g.description || g.instructions || '')}</span></div></header>
+      <header class="page-banner scrim-bottom">${banner(kindPhoto(g.category || category || 'friends', g.id || 0))}<a class="cover-back" href="games.html#games" aria-label="Back to all games">${icon('back')}</a><div class="banner-text"><h1 style="color:#fff;margin:0 0 4px;font-size:clamp(1.4rem,3.4vw,2.4rem);font-weight:800">${esc(g.title)}</h1><span>${esc(g.description || g.instructions || '')}</span></div></header>
       <section class="panel">
         <h2>Who’s playing?</h2>
         <p class="muted">${esc(g.instructions || '')} Pass the phone around, or sit side by side.</p>

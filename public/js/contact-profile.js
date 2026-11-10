@@ -1,7 +1,7 @@
 // A single person's profile: facts the user recorded, plus clearly labelled suggestions.
 import { api, qs } from './api.js';
 import { initShell, setTitle } from './shell.js';
-import { photo, kindPhoto } from './photos.js';
+import { photo, kindPhoto, banner } from './photos.js';
 import { icon } from './icons.js';
 import {
   $, esc, avatar, ago, fmtYmd, fmtDateTime, ymdParts, inDays, loadingHtml, errorHtml, emptyHtml, openModal, confirmDialog, toast, toastError,
@@ -46,7 +46,7 @@ function render() {
 
   const kind = (c.categories[0] && c.categories[0].kind) || 'other';
   app.innerHTML = `
-    <div class="profile-cover">${photo(kindPhoto(kind, c.id), { eager: true })}<a class="cover-back" href="circle.html" aria-label="Back to all people">${icon('back')}</a></div>
+    <div class="profile-cover">${banner(kindPhoto(kind, c.id))}<a class="cover-back" href="circle.html" aria-label="Back to all people">${icon('back')}</a></div>
     <section aria-label="${esc(c.name)}">
       <div class="profile-head on-cover">
         <button class="icon-btn" style="width:auto;height:auto;border-radius:50%;padding:0;view-transition-name:person-${c.id}" data-photo aria-label="Change picture">${avatar(c.name, c.profile_picture, 'lg', c.avatar_seed)}</button>

@@ -3,7 +3,7 @@ import { api, qs } from './api.js';
 import { initShell } from './shell.js';
 import { icon } from './icons.js';
 import { $, esc, avatar, fmtYmd, loadingHtml, errorHtml, emptyHtml, toastError, confirmDialog, openModal, INTERACTION_TYPES } from './ui.js';
-import { photo } from './photos.js';
+import { banner } from './photos.js';
 import { memoryForm, getContacts, MEMORY_TYPES } from './forms.js';
 
 const state = { contactId: '', q: '', memories: [] };
@@ -80,7 +80,7 @@ async function loadInsights() {
 async function init() {
   const contacts = await getContacts().catch(() => []);
   $('#app').innerHTML = `
-    <div class="page-banner scrim-bottom">${photo('memories', { eager: true })}<p class="banner-text"><strong>The moments that matter</strong><span>Private to you</span></p></div>
+    <div class="page-banner scrim-bottom">${banner('memories')}<p class="banner-text"><strong>The moments that matter</strong><span>Private to you</span></p></div>
     <header class="page-head"><div><h1>Memories</h1><p>Moments you want to remember.</p></div>
       <div class="page-actions"><button class="btn btn-primary" data-new>${icon('plus')}Save a memory</button></div></header>
     <div class="tabs" role="tablist" aria-label="Memories">

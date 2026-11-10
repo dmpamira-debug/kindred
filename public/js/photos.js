@@ -9,8 +9,8 @@ const SLOT_FILE = {
   faith: 'gathering', 'faith-2': 'friends-circle', 'faith-3': 'video-call', memories: 'picnic', community: 'friends-circle',
 };
 const FOCUS = {
-  gathering: '50% 26%', 'video-call': '50% 36%', 'friends-circle': '50% 42%', cards: '50% 34%',
-  picnic: '50% 52%', chess: '50% 50%', 'phone-call': '50% 33%', sofa: '50% 42%',
+  gathering: '50% 40%', 'video-call': '50% 34%', 'friends-circle': '50% 32%', cards: '50% 42%',
+  picnic: '50% 45%', chess: '50% 40%', 'phone-call': '50% 42%', sofa: '50% 38%',
 };
 const ALT_BY_FILE = {
   gathering: 'Friends celebrating around a table outdoors at sunset',
@@ -48,9 +48,29 @@ export const photoUrl = (key, w = 960) => `assets/photos/${SLOT_FILE[key] || 'ga
 export function photo(key, { cls = '', sizes = '100vw', eager = false, alt = false } = {}) {
   const altText = alt === true ? ALT[key] || '' : alt || '';
   const focus = FOCUS[SLOT_FILE[key]] || '50% 40%';
-  return `<img class="photo ${cls}" src="${photoUrl(key, 960)}" srcset="${photoUrl(key, 480)} 480w, ${photoUrl(key, 960)} 960w"
+  return `<img class="photo ${cls}" src="${photoUrl(key, 960)}" srcset="${photoUrl(key, 480)} 480w, ${photoUrl(key, 960)} 736w"
     sizes="${esc(sizes)}" style="object-position:${focus}" alt="${esc(altText)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
+
+// Every photo once, in a pleasant order (used to fill wide banners without repeating a picture).
+const ORDER = ['hero', 'friends', 'couples', 'friends-2', 'family-2', 'couples-2', 'colleagues', 'colleagues-2'];
+
+/** Up to `n` slots that show different photo files, starting with `primary`. */
+export function photoSet(primary, n = 4) {
+  const seen = new Set();
+  const out = [];
+  for (const k of [primary, ...ORDER]) {
+    const f = SLOT_FILE[k];
+    if (!f || seen.has(f)) continue;
+    seen.add(f);
+    out.push(k);
+    if (out.length === n) break;
+  }
+  return out;
+}
+
+/** A banner: one photo at a time, crossfading through a few different photos (starting with `primary`). */
+export const banner = (primary, opts = {}) => slideshow(photoSet(primary), opts);
 
 /** Stacked photos that crossfade (with a slow zoom). Call startSlideshows() after inserting. */
 export function slideshow(keys, { cls = '', sizes = '100vw' } = {}) {
@@ -60,12 +80,14 @@ export function slideshow(keys, { cls = '', sizes = '100vw' } = {}) {
 
 const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export function startSlideshows(root = document, everyMs = 6000) {
+export function startSlideshows(root = document, everyMs = 6500) {
   root.querySelectorAll('.slideshow').forEach((show) => {
     if (show.dataset.started) return;
     show.dataset.started = '1';
     const slides = Array.from(show.querySelectorAll('.slide'));
     if (slides.length < 2 || reduceMotion()) return;
+    // Fetch the other photos now (they're hidden), so every change is a clean fade.
+    slides.forEach((s) => { const img = s.querySelector('img'); if (img) img.loading = 'eager'; });
     let i = 0;
     const timer = setInterval(() => {
       if (!document.body.contains(show)) { clearInterval(timer); return; }
@@ -73,13 +95,21 @@ export function startSlideshows(root = document, everyMs = 6000) {
       const next = (i + 1) % slides.length;
       const img = slides[next].querySelector('img');
       // Only move on once the next photo has arrived, so we never fade to a blank frame.
-      if (img && !img.complete) return;
-      slides[i].classList.remove('is-active');
+      if (img && !(img.complete && img.naturalWidth)) return;
+      const prev = slides[i];
+      slides.forEach((s) => s.classList.remove('is-prev'));
+      prev.classList.remove('is-active');
+      prev.classList.add('is-prev');
       slides[next].classList.add('is-active');
+      setTimeout(() => prev.classList.remove('is-prev'), 2600);
       i = next;
     }, everyMs);
   });
 }
+
+// Start any slideshow as soon as it appears on the page (banners on every page rotate, not only the home hero).
+new MutationObserver(() => { if (document.querySelector('.slideshow:not([data-started])')) startSlideshows(); })
+  .observe(document.documentElement, { childList: true, subtree: true });
 
 // Fading in on load is handled for every <img> by ui.js (it adds .is-loaded). Hide photos that fail to load
 // so the dark placeholder shows instead of a broken-image icon.
