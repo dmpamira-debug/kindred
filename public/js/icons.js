@@ -44,6 +44,19 @@ const P = {
   download: '<path d="M12 4v12M7 11l5 5 5-5M4 18v1a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/>',
   thumb: '<path d="M7 11v9H4v-9zM7 11l4-7c1.7 0 2.5 1.2 2.2 2.8L12.7 10H19a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/>',
+  grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+  timeline: '<path d="M6 3v18"/><circle cx="6" cy="7" r="2"/><circle cx="6" cy="17" r="2"/><path d="M11 7h9M11 17h9M11 10.5h6M11 20.5h5"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  shuffle: '<path d="M3 7h3.5c4 0 5 10 9 10H21M17.5 13.5 21 17l-3.5 3.5M3 17h3.5c1.4 0 2.4-1.1 3.2-2.6M21 7h-5.5c-1.4 0-2.4 1.1-3.2 2.6M17.5 3.5 21 7l-3.5 3.5"/>',
+  flame: '<path d="M12 21c3.9 0 6.5-2.6 6.5-6.2 0-4.3-3.6-6.4-4.4-10.3-2.3 1.6-3.7 3.8-3.6 6.5-1.3-.6-2-1.9-2.1-3.4C6.6 9.4 5.5 11.6 5.5 14.8 5.5 18.4 8.1 21 12 21z"/>',
+  hand: '<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5V4a1.5 1.5 0 0 1 3 0v6.5M14 10.5V5.5a1.5 1.5 0 0 1 3 0v8c0 4-2.5 7-6.5 7-3 0-4.5-1.6-6-4.5L3 12.8a1.5 1.5 0 0 1 2.4-1.8L8 14"/>',
+  vote: '<path d="M4 14h16v6H4z"/><path d="M8 14V5h8v9M10.5 9.5l1.2 1.2 2.3-2.4"/>',
+  scale: '<path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+  pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 20h6"/>',
+  book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
+  quote: '<path d="M9.5 7H6a2 2 0 0 0-2 2v3.5h5V17c0 1.5-1 2.5-2.5 2.5M19.5 7H16a2 2 0 0 0-2 2v3.5h5V17c0 1.5-1 2.5-2.5 2.5"/>',
+  gift: '<rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7.5M12 8.5V21M12 8.5c-1.5-3.5-5.5-4-5.5-1.5S10 8.5 12 8.5zM12 8.5c1.5-3.5 5.5-4 5.5-1.5S14 8.5 12 8.5z"/>',
   whatsapp: '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/>',
 };
 
@@ -53,4 +66,5 @@ export function icon(name, label) {
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${a11y}>${body}</svg>`;
 }
 
-export const BRAND_MARK = `<svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="var(--ink)"/><rect x="7.5" y="10" width="19" height="14" rx="2.5" fill="none" stroke="var(--bg)" stroke-width="2"/><path d="M8 12.5 17 18l9-5.5" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// Two overlapping circles: two people, one shared space.
+export const BRAND_MARK = `<svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="var(--primary)"/><circle cx="13.5" cy="17" r="6.5" fill="none" stroke="var(--on-primary)" stroke-width="2"/><circle cx="20.5" cy="17" r="6.5" fill="none" stroke="var(--on-primary)" stroke-width="2"/><path d="M17 12.2a6.5 6.5 0 0 1 0 9.6 6.5 6.5 0 0 1 0-9.6z" fill="var(--accent)"/></svg>`;

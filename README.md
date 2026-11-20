@@ -4,9 +4,9 @@ Kindred helps people stay close to the people who matter: it remembers birthdays
 
 It never reads messages, never contacts anyone on your behalf, and never scores or ranks relationships.
 
-**Look:** black-and-white app interface (like Instagram / WhatsApp) with full-screen colour photography, a bottom tab bar on every screen size, light and dark modes, smooth page transitions and crossfading photo slideshows. Motion switches off when the device asks for *reduce motion*.
+**Look:** warm editorial design — cream paper, white cards, soft sand sections, sage green for actions and terracotta for highlights, with DM Serif Display headings and Inter for everything functional. Light and a warm dark mode, crossfading photography, smooth page transitions and gentle micro-interactions. Motion switches off when the device asks for *reduce motion*.
 
-**Main sections:** Home · People · Reach out · Talk & Play · Memories (bottom tabs) · Settings (top bar).
+**Navigation:** desktop — a top bar with Home · My Circle · Reach out · Memories · Games and your profile; phones — a bottom bar with Home · My Circle · Memories · Games · Profile, with Reach out in the top bar.
 
 **Stack:** HTML5 · CSS3 · vanilla JavaScript (ES modules, no build step) · **PHP 8.1+** (no Composer, no framework) · MySQL 8 / MariaDB 10.6+ via PDO (real prepared statements).
 
@@ -67,7 +67,9 @@ public/                 web root — the only folder browsers can reach
   .htaccess             real files served directly, everything else → index.php
   *.html                pages (dashboard, circle, contact-profile, reconnect, games, game-play,
                         game-session, join, memories, settings, onboarding, login, register, 404)
-  css/  js/             styles and ES modules (api.js, shell.js, ui.js, forms.js, one file per page)
+  css/                  main.css (tokens, fonts, base), components.css, pages.css
+  js/                   ES modules: api, shell (navigation), ui, forms, photos, game-meta, one file per page
+  assets/fonts/         DM Serif Display + Inter (OFL)
   assets/               photos, illustrated avatars, drawings, favicon
   vendor/qrcode.js      QR code generator (MIT), used on the host's screen
 app/
@@ -82,8 +84,8 @@ app/
                         Games, GameSessions, Calendar & Ai (prepared stubs)
   Support/DemoData.php  sample account
 database/
-  migrations/           001_initial_schema.sql, 002_avatar_seeds.sql, 003_php_port.sql
-  seeds/content.json    the 30 games, 346 questions and conversation starters
+  migrations/           001_initial_schema.sql … 004_game_formats.sql, 005_phone_sync.sql (mobile contact sync)
+  seeds/content.json    the 39 games, 518 questions and conversation starters
 bin/                    migrate, seed, cron, backup
 storage/                uploads (private photos), cache — not web-accessible
 tests/run.php           end-to-end tests
@@ -96,7 +98,20 @@ tests/run.php           end-to-end tests
 - **People are never shown with stock photos.** Contacts get an illustrated avatar (160 DiceBear Notionists drawings, CC0, in `assets/avatars`) or the photo you upload.
 - **Small drawings** in empty states: Open Doodles by Pablo Stanley (CC0).
 
-## 6. What's built
+## 6. Design system
+
+| Role | Light | Dark |
+|---|---|---|
+| Background | Warm cream `#F8F5EF` | `#161613` |
+| Cards / surfaces | White `#FFFFFF` | `#20201C` |
+| Secondary sections | Soft sand `#E9E0D2` | `#2F2D27` |
+| Primary actions | Sage `#52634F` | `#9CB596` |
+| Highlights | Terracotta `#B96E53` (text: `#9A5640`) | `#D98F72` |
+| Text | Charcoal `#292A26` | `#F2EDE4` |
+
+All tokens live at the top of `public/css/main.css`. Components (buttons, cards, avatars, chips, forms, modals, menus, toasts, notes, timelines) are in `components.css`; page layouts in `pages.css`. Fonts are self-hosted in `public/assets/fonts` (DM Serif Display and Inter, SIL Open Font License), because the security policy only allows same-origin fonts.
+
+## 7. What's built
 
 - Accounts: register, sign in/out, password change (signs out other devices), account deletion, JSON data export.
 - Four-screen skippable onboarding; Home with greeting, suggestions, quick actions, upcoming dates, overview, reminders and recent moments.
@@ -105,11 +120,14 @@ tests/run.php           end-to-end tests
 - Rules-based reconnect suggestions (rhythm, last conversation, birthdays and dates, follow-ups from memories, due reminders, quiet groups, availability, snooze/dismiss) — each shows *why* it appears.
 - Reminders, important dates (yearly, incl. 29 Feb), conversation starters (personal + library; copy, save, open WhatsApp/SMS/email prepared).
 - In-app notifications with dedupe, quiet hours, per-type switches and pause, produced by background jobs.
-- Games: 30 data-driven games / 346 original questions (Family, Friends, Couples, Colleagues, Faith & Fellowship incl. KJV Bible trivia), mood decks, pass-and-play with scores and timers, private custom questions, history.
+- Home: editorial welcome, quick actions, a contextual "little reminder", people to reach out to, Your Circle by relationship, upcoming dates with countdowns, a recent-moments timeline, a connection overview and "Play together".
+- My Circle: profile cards, search, filters by group, sorting (name, recently talked, longest since you talked, upcoming birthdays, close to you), import and group management.
+- Memories: a visual collection and a month-by-month timeline, filters by person and kind of moment, search, and a Patterns view.
+- Games: 39 data-driven games / 518 original questions in six categories (Friends, Couples & Partners, Family, Colleagues, Faith & Fellowship, Everyone) and 14 formats — Never Have I Ever, Would You Rather, This or That, Two Truths and a Lie, Who Knows Me Best?, Most Likely To, Guess the Memory, Hot Seat, Trivia, Bible Trivia, Guess the Bible Character, Complete the Sentence, Conversation Starters, Deep Questions. Pass-and-play with player setup, progress, scores/tallies/votes, timers, restart and finish; mood decks; private custom cards; history.
 - Group games: QR code, 6-character code or link; guests join with only a name; host starts, reveals, advances, removes players; sessions expire after 12 hours.
 - Accessibility: keyboard navigation, visible focus, labelled controls, larger-text mode, dark mode, reduced motion.
 
-## 7. Bugs fixed in the PHP version
+## 8. Bugs fixed in the PHP version
 
 - Dates and times are stored and compared in UTC on every MySQL server (the Node version depended on the server's time zone), and returned as ISO strings so every browser reads them the same way.
 - Partial updates (`PATCH`) no longer reset fields you didn't send (e.g. editing a memory reset its type; editing a reminder reset its type).
@@ -124,7 +142,7 @@ tests/run.php           end-to-end tests
 - Native `prompt()`/`confirm()` replaced with accessible in-app dialogs; player initials in group games were invisible (black on black); a 2-pixel sideways scroll on phone profiles; browser errors from skipped page transitions.
 - Query arrays (e.g. "don't repeat these starters") are sent in a format PHP understands.
 
-## 8. Prepared but not implemented (needs external services)
+## 9. Prepared but not implemented (needs external services)
 
 | Feature | Status | What's needed |
 |---|---|---|
@@ -133,7 +151,7 @@ tests/run.php           end-to-end tests
 | AI conversation suggestions | Boundary in `app/Services/Ai.php`; consent switch stored per user | Provider + key; only relationship type and tone would be sent, never notes |
 | Real-time sockets | Group games poll a versioned state every 2 s | A WebSocket server broadcasting `state_version` |
 
-## 9. Security notes
+## 10. Security notes
 
 - bcrypt passwords (cost 12; hashes from the Node version are accepted and upgraded on sign-in); generic login errors with a dummy-hash comparison.
 - Sessions stored in MySQL (`http_sessions`), `HttpOnly`, `SameSite=Lax`, `Secure` on HTTPS, new ID at sign-in, 30 days rolling.
@@ -144,7 +162,7 @@ tests/run.php           end-to-end tests
 - `app/`, `storage/`, `database/`, `.env` are never reachable from the web.
 - In production set `APP_ENV=production` and `APP_DEBUG=false`, and use HTTPS.
 
-## 10. Known limitations
+## 11. Known limitations
 
 - Page transitions need Chrome/Edge 126+ or Safari 18.2+; other browsers switch pages instantly.
 - Group games use polling (~2 s) rather than WebSockets.
@@ -152,6 +170,21 @@ tests/run.php           end-to-end tests
 - Light/dark choice is saved per device, not per account. English only.
 - Tested with PHP 8.3, MariaDB 10.11 (as in XAMPP) under Apache in a subfolder and with PHP's built-in server.
 
-## 11. Testing
+## 12. Testing
 
-`php tests/run.php` rebuilds `<DB_NAME>_test` and runs 20 end-to-end scenarios through a real web server: registration/sign-in, onboarding, adding and editing people, recording conversations, reconnect suggestions, reminders, birthdays, starters, local and group games (guest join by code, scoring, reveal, expiry), memories with photo upload and editing, cross-user isolation, notification dedupe, validation/CSRF/SQL-injection handling, data export, persistence across a server restart, friendly 503s when MySQL is down, and account deletion.
+`php tests/run.php` rebuilds `<DB_NAME>_test` and runs 21 end-to-end scenarios through a real web server: automatic phone contact sync, registration/sign-in, onboarding, adding and editing people, recording conversations, reconnect suggestions, reminders, birthdays, starters, local and group games (guest join by code, scoring, reveal, expiry), memories with photo upload and editing, cross-user isolation, notification dedupe, validation/CSRF/SQL-injection handling, data export, persistence across a server restart, friendly 503s when MySQL is down, and account deletion.
+
+## 13. Mobile app and automatic contact sync
+
+The Flutter app (`kindred-app/`, see its README) uses this same server and API — sign-in is the normal session cookie, and every state-changing request sends `X-Requested-With: kindred` like the web app.
+
+Migration `005_phone_sync.sql` (applied automatically) adds `contacts.source` (`manual` / `phone`), `user_devices` and `contact_device_links`. Existing data is untouched.
+
+| Endpoint | What it does |
+|---|---|
+| `POST /api/contacts/sync` | `{device_id, device_name?, platform?, upserts: [{ref, name, phones[], emails[], birthday}], removed: [ref]}` — up to 250 entries and 2,000 removals per call. Returns counts and `links` (phone entry → person id). |
+| `GET /api/contacts/sync?device_id=` | What a phone is linked to (used after a reinstall so nobody is duplicated) |
+| `GET /api/contacts/sync/devices` | Phones syncing to this account |
+| `POST /api/contacts/sync/disconnect` | Stop syncing a phone; `remove_people: true` also removes people only ever synced from it and never added to |
+
+Rules (`app/Services/PhoneSync.php`): entries are linked to an existing person with the same phone number (last 9 digits) or exact name instead of duplicating them; phone changes are copied field by field unless that field was edited in Kindred; a deleted phone entry removes the person only if nothing was ever added to them; people synced from a phone who aren't in a group, have no rhythm of their own and aren't marked close get no reconnect suggestions.

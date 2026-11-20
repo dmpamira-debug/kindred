@@ -2644,6 +2644,1083 @@
      "category": "light"
     }
    ]
+  },
+  {
+   "slug": "get-to-know-each-other",
+   "title": "Get to Know Each Other",
+   "category": "general",
+   "description": "Easy, warm questions for anyone you want to know a little better, from new friends to old ones.",
+   "instructions": "Take turns reading a question aloud. Answer, ask a follow-up, or skip. Curiosity is the only rule.",
+   "game_type": "conversation",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "What is something that always puts you in a good mood?",
+     "category": "light"
+    },
+    {
+     "text": "What did you want to be when you were a child?",
+     "category": "memory"
+    },
+    {
+     "text": "What is the best meal you have ever had?",
+     "category": "light"
+    },
+    {
+     "text": "What is a small habit that makes your life better?",
+     "category": "personal"
+    },
+    {
+     "text": "Which place in the world would you love to visit and why?",
+     "category": "light"
+    },
+    {
+     "text": "What is the funniest thing that happened to you this year?",
+     "category": "funny"
+    },
+    {
+     "text": "Who taught you something you still use every day?",
+     "category": "personal"
+    },
+    {
+     "text": "What is a talent you have that surprises people?",
+     "category": "funny"
+    },
+    {
+     "text": "What does a perfect weekend look like for you?",
+     "category": "quick"
+    },
+    {
+     "text": "What is a book, film or song that changed how you see things?",
+     "category": "deep"
+    },
+    {
+     "text": "What are you most grateful for right now?",
+     "category": "deep"
+    },
+    {
+     "text": "What is your favourite memory with friends?",
+     "category": "memory"
+    },
+    {
+     "text": "What is something you would like to get better at?",
+     "category": "personal"
+    },
+    {
+     "text": "Which season do you love most, and why?",
+     "category": "quick"
+    },
+    {
+     "text": "What makes you feel at home?",
+     "category": "deep"
+    },
+    {
+     "text": "What is the kindest thing a stranger has done for you?",
+     "category": "personal"
+    },
+    {
+     "text": "What is your go-to snack?",
+     "category": "quick"
+    },
+    {
+     "text": "If you could master one skill overnight, what would it be?",
+     "category": "funny"
+    },
+    {
+     "text": "What is a tradition you would like to start?",
+     "category": "personal"
+    },
+    {
+     "text": "What is one thing people often get wrong about you?",
+     "category": "deep"
+    }
+   ]
+  },
+  {
+   "slug": "never-have-i-ever",
+   "title": "Never Have I Ever",
+   "category": "general",
+   "description": "Friendly confessions and plenty of “wait, really?” moments. Family-friendly, always.",
+   "instructions": "Read the card aloud. Everyone who HAS done it taps their name. Share the story behind it if you like.",
+   "game_type": "never_have_i_ever",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "sung loudly in the shower.",
+     "category": "funny"
+    },
+    {
+     "text": "fallen asleep during a film.",
+     "category": "funny"
+    },
+    {
+     "text": "eaten something that fell on the floor.",
+     "category": "funny"
+    },
+    {
+     "text": "pretended to know a song I didn’t know.",
+     "category": "funny"
+    },
+    {
+     "text": "laughed so hard I cried.",
+     "category": "funny"
+    },
+    {
+     "text": "cooked a meal that went completely wrong.",
+     "category": "funny"
+    },
+    {
+     "text": "sent a message to the wrong person.",
+     "category": "funny"
+    },
+    {
+     "text": "forgotten someone’s name right after meeting them.",
+     "category": "funny"
+    },
+    {
+     "text": "been on a plane.",
+     "category": "funny"
+    },
+    {
+     "text": "stayed up all night talking.",
+     "category": "funny"
+    },
+    {
+     "text": "waved back at someone who wasn’t waving at me.",
+     "category": "funny"
+    },
+    {
+     "text": "learned a dance from a video.",
+     "category": "funny"
+    },
+    {
+     "text": "walked into a room and forgotten why.",
+     "category": "funny"
+    },
+    {
+     "text": "spent a whole day without my phone.",
+     "category": "funny"
+    },
+    {
+     "text": "written a letter by hand.",
+     "category": "funny"
+    },
+    {
+     "text": "tried to cut my own hair.",
+     "category": "funny"
+    },
+    {
+     "text": "cried at a film.",
+     "category": "funny"
+    },
+    {
+     "text": "grown my own vegetables.",
+     "category": "funny"
+    },
+    {
+     "text": "locked myself out of my home.",
+     "category": "funny"
+    },
+    {
+     "text": "given a speech in front of a crowd.",
+     "category": "funny"
+    },
+    {
+     "text": "eaten dessert before dinner.",
+     "category": "funny"
+    },
+    {
+     "text": "talked to a plant.",
+     "category": "funny"
+    },
+    {
+     "text": "got lost in my own neighbourhood.",
+     "category": "funny"
+    },
+    {
+     "text": "surprised someone on their birthday.",
+     "category": "funny"
+    }
+   ]
+  },
+  {
+   "slug": "family-never-have-i-ever",
+   "title": "Family Never Have I Ever",
+   "category": "family",
+   "description": "Childhood secrets and family-table confessions for every age.",
+   "instructions": "Read the card aloud. Everyone who has done it taps their name. Grandparents’ stories welcome.",
+   "game_type": "never_have_i_ever",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "hidden vegetables under my plate.",
+     "category": "funny"
+    },
+    {
+     "text": "been late for a family event.",
+     "category": "funny"
+    },
+    {
+     "text": "borrowed something from a sibling without asking.",
+     "category": "funny"
+    },
+    {
+     "text": "fallen asleep at a family gathering.",
+     "category": "funny"
+    },
+    {
+     "text": "blamed someone else for something I did.",
+     "category": "funny"
+    },
+    {
+     "text": "forgotten a family member’s birthday.",
+     "category": "funny"
+    },
+    {
+     "text": "cooked for the whole family.",
+     "category": "funny"
+    },
+    {
+     "text": "ruined a family photo by blinking.",
+     "category": "funny"
+    },
+    {
+     "text": "eaten the last piece without asking.",
+     "category": "funny"
+    },
+    {
+     "text": "pretended to be asleep to avoid chores.",
+     "category": "funny"
+    },
+    {
+     "text": "laughed during a serious family moment.",
+     "category": "funny"
+    },
+    {
+     "text": "learned a recipe from a grandparent.",
+     "category": "funny"
+    }
+   ]
+  },
+  {
+   "slug": "most-likely-to",
+   "title": "Most Likely To",
+   "category": "general",
+   "description": "Who in your group is most likely to…? Point, vote and laugh together.",
+   "instructions": "Read the card aloud, then everyone votes by tapping a name. Kind teasing only.",
+   "game_type": "most_likely",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "forget their own birthday",
+     "category": "funny"
+    },
+    {
+     "text": "become famous one day",
+     "category": "funny"
+    },
+    {
+     "text": "laugh at exactly the wrong moment",
+     "category": "funny"
+    },
+    {
+     "text": "get lost even with a map",
+     "category": "funny"
+    },
+    {
+     "text": "start their own business",
+     "category": "funny"
+    },
+    {
+     "text": "adopt far too many pets",
+     "category": "funny"
+    },
+    {
+     "text": "cry at a wedding",
+     "category": "funny"
+    },
+    {
+     "text": "be late to their own party",
+     "category": "funny"
+    },
+    {
+     "text": "win a cooking competition",
+     "category": "funny"
+    },
+    {
+     "text": "talk their way out of anything",
+     "category": "funny"
+    },
+    {
+     "text": "travel the whole world",
+     "category": "funny"
+    },
+    {
+     "text": "remember everyone’s birthday",
+     "category": "funny"
+    },
+    {
+     "text": "fall asleep first at a sleepover",
+     "category": "funny"
+    },
+    {
+     "text": "start dancing when there’s no music",
+     "category": "funny"
+    },
+    {
+     "text": "plan the best surprise party",
+     "category": "funny"
+    },
+    {
+     "text": "give the best advice",
+     "category": "funny"
+    },
+    {
+     "text": "spend all their money on food",
+     "category": "funny"
+    },
+    {
+     "text": "write a book",
+     "category": "funny"
+    },
+    {
+     "text": "become a teacher",
+     "category": "funny"
+    },
+    {
+     "text": "answer a phone call during a film",
+     "category": "funny"
+    }
+   ]
+  },
+  {
+   "slug": "most-likely-to-work",
+   "title": "Most Likely To: Work Edition",
+   "category": "colleagues",
+   "description": "A light-hearted vote for teams. Great for the start of a meeting or a team lunch.",
+   "instructions": "Read the card aloud and vote for a colleague. Keep it kind, keep it fun.",
+   "game_type": "most_likely",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "reply to emails at midnight",
+     "category": "funny"
+    },
+    {
+     "text": "bring snacks for everyone",
+     "category": "funny"
+    },
+    {
+     "text": "organise the team outing",
+     "category": "funny"
+    },
+    {
+     "text": "remember everyone’s coffee order",
+     "category": "funny"
+    },
+    {
+     "text": "fix the printer",
+     "category": "funny"
+    },
+    {
+     "text": "run the company one day",
+     "category": "funny"
+    },
+    {
+     "text": "forget to unmute in a meeting",
+     "category": "funny"
+    },
+    {
+     "text": "have the tidiest desk",
+     "category": "funny"
+    },
+    {
+     "text": "start a team playlist",
+     "category": "funny"
+    },
+    {
+     "text": "know everyone in the building",
+     "category": "funny"
+    },
+    {
+     "text": "volunteer first",
+     "category": "funny"
+    },
+    {
+     "text": "arrive first in the morning",
+     "category": "funny"
+    }
+   ]
+  },
+  {
+   "slug": "this-or-that",
+   "title": "This or That",
+   "category": "general",
+   "description": "Quick-fire choices that reveal more than you’d think. Perfect for a warm-up.",
+   "instructions": "Everyone picks one, fast. Then the fun part: explain your choice.",
+   "game_type": "this_or_that",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "Tea or coffee?",
+     "options": [
+      "Tea",
+      "Coffee"
+     ],
+     "category": "quick"
+    },
+    {
+     "text": "Beach or mountains?",
+     "options": [
+      "Beach",
+      "Mountains"
+     ],
+     "category": "quick"
+    },
+    {
+     "text": "Early morning or late night?",
+     "options": [
+      "Early morning",
+      "Late night"
+     ],
+     "category": "quick"
+    },
+    {
+     "text": "Call or text?",
+     "options": [
+      "Call",
+      "Text"
+     ],
+     "category": "quick"
+    },
+    {
+     "text": "Books or films?",
+     "options": [
+      "Books",
+      "Films"
+     ],
+     "category": "quick"
+    },
+    {
+     "text": "Sweet or salty?",
+     "options": [
+      "Sweet",
+      "Salty"
+     ],
+     "category": "quick"
+    },
+    {
+     "text": "Dogs or cats?",
+     "options": [
+      "Dogs",
+      "Cats"
+     ],
+     "category": "quick"
+    },
+    {
+     "text": "City or countryside?",
+     "options": [
+      "City",
+      "Countryside"
+     ],
+     "category": "quick"
+    },
+    {
+     "text": "Rainy day or sunny day?",
+     "options": [
+      "Rainy day",
+      "Sunny day"
+     ],
+     "category": "quick"
+    },
+    {
+     "text": "Cook at home or eat out?",
+     "options": [
+      "Cook at home",
+      "Eat out"
+     ],
+     "category": "quick"
+    },
+    {
+     "text": "Plan everything or go with the flow?",
+     "options": [
+      "Plan everything",
+      "Go with the flow"
+     ],
+     "category": "quick"
+    },
+    {
+     "text": "Music or podcasts?",
+     "options": [
+      "Music",
+      "Podcasts"
+     ],
+     "category": "quick"
+    },
+    {
+     "text": "Sunrise or sunset?",
+     "options": [
+      "Sunrise",
+      "Sunset"
+     ],
+     "category": "quick"
+    },
+    {
+     "text": "Big party or small dinner?",
+     "options": [
+      "Big party",
+      "Small dinner"
+     ],
+     "category": "quick"
+    },
+    {
+     "text": "Window seat or aisle seat?",
+     "options": [
+      "Window seat",
+      "Aisle seat"
+     ],
+     "category": "quick"
+    },
+    {
+     "text": "Road trip or flight?",
+     "options": [
+      "Road trip",
+      "Flight"
+     ],
+     "category": "quick"
+    },
+    {
+     "text": "Handwritten note or voice message?",
+     "options": [
+      "Handwritten note",
+      "Voice message"
+     ],
+     "category": "quick"
+    },
+    {
+     "text": "Comedy or drama?",
+     "options": [
+      "Comedy",
+      "Drama"
+     ],
+     "category": "quick"
+    },
+    {
+     "text": "Chips or rice?",
+     "options": [
+      "Chips",
+      "Rice"
+     ],
+     "category": "quick"
+    },
+    {
+     "text": "Give a gift or receive a gift?",
+     "options": [
+      "Give a gift",
+      "Receive a gift"
+     ],
+     "category": "quick"
+    }
+   ]
+  },
+  {
+   "slug": "hot-seat",
+   "title": "Hot Seat",
+   "category": "general",
+   "description": "One person in the spotlight, everyone else asks. A few questions each, then the seat moves on.",
+   "instructions": "The player in the hot seat answers three questions, then the next person takes the seat. Passing is always allowed.",
+   "game_type": "hot_seat",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "What is something most people don’t know about you?",
+     "category": "personal"
+    },
+    {
+     "text": "What is the best advice you’ve ever been given?",
+     "category": "personal"
+    },
+    {
+     "text": "What would your perfect day look like?",
+     "category": "personal"
+    },
+    {
+     "text": "What is a skill you’d love to learn?",
+     "category": "personal"
+    },
+    {
+     "text": "Who has influenced you the most?",
+     "category": "personal"
+    },
+    {
+     "text": "What is your favourite memory from this year?",
+     "category": "personal"
+    },
+    {
+     "text": "What is something you’re proud of but rarely talk about?",
+     "category": "personal"
+    },
+    {
+     "text": "If you could live anywhere, where would it be?",
+     "category": "personal"
+    },
+    {
+     "text": "What is a small thing that always makes you happy?",
+     "category": "personal"
+    },
+    {
+     "text": "What is the bravest thing you’ve ever done?",
+     "category": "personal"
+    },
+    {
+     "text": "Which song describes your life right now?",
+     "category": "personal"
+    },
+    {
+     "text": "What is one thing on your bucket list?",
+     "category": "personal"
+    },
+    {
+     "text": "What were you like as a child?",
+     "category": "personal"
+    },
+    {
+     "text": "What is your go-to comfort food?",
+     "category": "personal"
+    },
+    {
+     "text": "What is a habit you’re trying to build?",
+     "category": "personal"
+    },
+    {
+     "text": "Who would you love to have dinner with?",
+     "category": "personal"
+    },
+    {
+     "text": "What is something you’ve changed your mind about?",
+     "category": "personal"
+    },
+    {
+     "text": "What do you appreciate most about the people here?",
+     "category": "personal"
+    },
+    {
+     "text": "What makes you laugh every time?",
+     "category": "personal"
+    },
+    {
+     "text": "What are you looking forward to?",
+     "category": "personal"
+    }
+   ]
+  },
+  {
+   "slug": "complete-the-sentence",
+   "title": "Complete the Sentence",
+   "category": "general",
+   "description": "Simple sentence starters that open up surprisingly good conversations.",
+   "instructions": "Read the start of the sentence and finish it in your own words. Everyone can answer, or just the person whose turn it is.",
+   "game_type": "complete_sentence",
+   "is_scored": 0,
+   "timer_seconds": null,
+   "questions": [
+    {
+     "text": "The best gift I ever received was…",
+     "category": "personal"
+    },
+    {
+     "text": "I feel most like myself when…",
+     "category": "personal"
+    },
+    {
+     "text": "One thing I’d tell my younger self is…",
+     "category": "personal"
+    },
+    {
+     "text": "My favourite way to spend a Sunday is…",
+     "category": "personal"
+    },
+    {
+     "text": "I always laugh when…",
+     "category": "personal"
+    },
+    {
+     "text": "The meal I could eat every day is…",
+     "category": "personal"
+    },
+    {
+     "text": "Someone who changed my life is…",
+     "category": "personal"
+    },
+    {
+     "text": "I feel proud when…",
+     "category": "personal"
+    },
+    {
+     "text": "The place I feel most at peace is…",
+     "category": "personal"
+    },
+    {
+     "text": "A small thing that makes my day is…",
+     "category": "personal"
+    },
+    {
+     "text": "If I had a free afternoon, I would…",
+     "category": "personal"
+    },
+    {
+     "text": "To me, friendship means…",
+     "category": "personal"
+    },
+    {
+     "text": "The best thing about my family is…",
+     "category": "personal"
+    },
+    {
+     "text": "I’m secretly really good at…",
+     "category": "personal"
+    },
+    {
+     "text": "This year, I want to…",
+     "category": "personal"
+    },
+    {
+     "text": "A song that brings back memories is…",
+     "category": "personal"
+    },
+    {
+     "text": "Right now I’m grateful for…",
+     "category": "personal"
+    },
+    {
+     "text": "The funniest thing that happened to me was…",
+     "category": "personal"
+    },
+    {
+     "text": "My dream trip is…",
+     "category": "personal"
+    },
+    {
+     "text": "Home is…",
+     "category": "personal"
+    }
+   ]
+  },
+  {
+   "slug": "everyday-trivia",
+   "title": "Everyday Trivia",
+   "category": "general",
+   "description": "A friendly quiz of general knowledge, from geography to science. Keep score or just play for fun.",
+   "instructions": "Read the question and the options aloud. The player whose turn it is answers. One point for each correct answer.",
+   "game_type": "trivia",
+   "is_scored": 1,
+   "timer_seconds": 30,
+   "questions": [
+    {
+     "text": "Which planet is known as the Red Planet?",
+     "options": [
+      "Mars",
+      "Venus",
+      "Jupiter",
+      "Saturn"
+     ],
+     "answer": "Mars",
+     "explanation": "Iron oxide (rust) in its soil gives Mars its reddish colour.",
+     "difficulty": "easy",
+     "category": "trivia"
+    },
+    {
+     "text": "How many continents are there?",
+     "options": [
+      "7",
+      "5",
+      "6",
+      "8"
+     ],
+     "answer": "7",
+     "explanation": "Africa, Antarctica, Asia, Australia (Oceania), Europe, North America and South America.",
+     "difficulty": "easy",
+     "category": "trivia"
+    },
+    {
+     "text": "What is the largest ocean on Earth?",
+     "options": [
+      "Pacific Ocean",
+      "Atlantic Ocean",
+      "Indian Ocean",
+      "Arctic Ocean"
+     ],
+     "answer": "Pacific Ocean",
+     "difficulty": "easy",
+     "category": "trivia"
+    },
+    {
+     "text": "Which is the longest river in Africa?",
+     "options": [
+      "Nile",
+      "Congo",
+      "Niger",
+      "Zambezi"
+     ],
+     "answer": "Nile",
+     "difficulty": "easy",
+     "category": "trivia"
+    },
+    {
+     "text": "What is the capital of Kenya?",
+     "options": [
+      "Nairobi",
+      "Mombasa",
+      "Kisumu",
+      "Nakuru"
+     ],
+     "answer": "Nairobi",
+     "difficulty": "easy",
+     "category": "trivia"
+    },
+    {
+     "text": "What is the capital city of Rwanda?",
+     "options": [
+      "Kigali",
+      "Huye",
+      "Musanze",
+      "Rubavu"
+     ],
+     "answer": "Kigali",
+     "difficulty": "easy",
+     "category": "trivia"
+    },
+    {
+     "text": "How many legs does a spider have?",
+     "options": [
+      "8",
+      "6",
+      "10",
+      "12"
+     ],
+     "answer": "8",
+     "explanation": "Insects have six legs; spiders are arachnids, with eight.",
+     "difficulty": "easy",
+     "category": "trivia"
+    },
+    {
+     "text": "Which gas do plants take in from the air to make their food?",
+     "options": [
+      "Carbon dioxide",
+      "Oxygen",
+      "Nitrogen",
+      "Hydrogen"
+     ],
+     "answer": "Carbon dioxide",
+     "explanation": "Plants use carbon dioxide, water and sunlight in photosynthesis.",
+     "difficulty": "easy",
+     "category": "trivia"
+    },
+    {
+     "text": "Which is the largest planet in our solar system?",
+     "options": [
+      "Jupiter",
+      "Saturn",
+      "Neptune",
+      "Earth"
+     ],
+     "answer": "Jupiter",
+     "difficulty": "easy",
+     "category": "trivia"
+    },
+    {
+     "text": "Lake Victoria is shared by Kenya, Tanzania and which other country?",
+     "options": [
+      "Uganda",
+      "Rwanda",
+      "Burundi",
+      "Ethiopia"
+     ],
+     "answer": "Uganda",
+     "difficulty": "medium",
+     "category": "trivia"
+    },
+    {
+     "text": "What is the hardest natural substance?",
+     "options": [
+      "Diamond",
+      "Gold",
+      "Iron",
+      "Quartz"
+     ],
+     "answer": "Diamond",
+     "difficulty": "easy",
+     "category": "trivia"
+    },
+    {
+     "text": "How many minutes are there in a day?",
+     "options": [
+      "1,440",
+      "1,240",
+      "1,400",
+      "2,440"
+     ],
+     "answer": "1,440",
+     "explanation": "24 hours × 60 minutes = 1,440.",
+     "difficulty": "medium",
+     "category": "trivia"
+    },
+    {
+     "text": "Which instrument usually has 88 keys?",
+     "options": [
+      "Piano",
+      "Accordion",
+      "Harp",
+      "Guitar"
+     ],
+     "answer": "Piano",
+     "difficulty": "easy",
+     "category": "trivia"
+    },
+    {
+     "text": "Mount Kilimanjaro is in which country?",
+     "options": [
+      "Tanzania",
+      "Kenya",
+      "Uganda",
+      "Ethiopia"
+     ],
+     "answer": "Tanzania",
+     "explanation": "It is Africa’s highest mountain.",
+     "difficulty": "medium",
+     "category": "trivia"
+    },
+    {
+     "text": "At sea level, water boils at what temperature?",
+     "options": [
+      "100 °C",
+      "90 °C",
+      "80 °C",
+      "120 °C"
+     ],
+     "answer": "100 °C",
+     "difficulty": "easy",
+     "category": "trivia"
+    },
+    {
+     "text": "Who painted the Mona Lisa?",
+     "options": [
+      "Leonardo da Vinci",
+      "Michelangelo",
+      "Raphael",
+      "Vincent van Gogh"
+     ],
+     "answer": "Leonardo da Vinci",
+     "difficulty": "easy",
+     "category": "trivia"
+    },
+    {
+     "text": "What is the smallest prime number?",
+     "options": [
+      "2",
+      "1",
+      "3",
+      "0"
+     ],
+     "answer": "2",
+     "explanation": "A prime has exactly two divisors; 1 has only one, so 2 is the smallest.",
+     "difficulty": "medium",
+     "category": "trivia"
+    },
+    {
+     "text": "How many players does each football (soccer) team have on the pitch?",
+     "options": [
+      "11",
+      "10",
+      "9",
+      "12"
+     ],
+     "answer": "11",
+     "difficulty": "easy",
+     "category": "trivia"
+    },
+    {
+     "text": "What is the main language spoken in Brazil?",
+     "options": [
+      "Portuguese",
+      "Spanish",
+      "French",
+      "English"
+     ],
+     "answer": "Portuguese",
+     "difficulty": "easy",
+     "category": "trivia"
+    },
+    {
+     "text": "Which organ pumps blood around the body?",
+     "options": [
+      "Heart",
+      "Lungs",
+      "Liver",
+      "Kidneys"
+     ],
+     "answer": "Heart",
+     "difficulty": "easy",
+     "category": "trivia"
+    },
+    {
+     "text": "How many sides does a hexagon have?",
+     "options": [
+      "6",
+      "5",
+      "7",
+      "8"
+     ],
+     "answer": "6",
+     "difficulty": "easy",
+     "category": "trivia"
+    },
+    {
+     "text": "Which African country has the largest population?",
+     "options": [
+      "Nigeria",
+      "Ethiopia",
+      "Egypt",
+      "DR Congo"
+     ],
+     "answer": "Nigeria",
+     "difficulty": "medium",
+     "category": "trivia"
+    },
+    {
+     "text": "In which year did people first land on the Moon?",
+     "options": [
+      "1969",
+      "1965",
+      "1972",
+      "1959"
+     ],
+     "answer": "1969",
+     "explanation": "Apollo 11 landed on 20 July 1969.",
+     "difficulty": "medium",
+     "category": "trivia"
+    },
+    {
+     "text": "What is the chemical symbol for gold?",
+     "options": [
+      "Au",
+      "Ag",
+      "Gd",
+      "Go"
+     ],
+     "answer": "Au",
+     "explanation": "From the Latin word “aurum”. Ag is silver.",
+     "difficulty": "hard",
+     "category": "trivia"
+    }
+   ]
   }
  ],
  "starters": {

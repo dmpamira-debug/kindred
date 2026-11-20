@@ -2,23 +2,34 @@
 import { api, qs } from './api.js';
 import { initShell } from './shell.js';
 import { icon } from './icons.js';
-import { banner } from './photos.js';
 import {
-  $, esc, avatar, ago, loadingHtml, errorHtml, emptyHtml, openModal, toast, toastError, busy, params, formData, showErrors, FREQUENCIES, KIND_LABELS, confirmDialog,
+  $, esc, avatar, ago, inDays, daysUntilYmd, loadingHtml, errorHtml, emptyHtml, openModal, toast, toastError, busy, params, formData, showErrors, FREQUENCIES, KIND_LABELS, confirmDialog,
 } from './ui.js';
 import { quickAddPerson, getCategories } from './forms.js';
 
-const state = { categoryId: params().get('group') ? Number(params().get('group')) : null, q: '', archived: false, categories: [] };
+const state = { categoryId: params().get('group') ? Number(params().get('group')) : null, q: '', archived: false, categories: [], sort: (() => { try { return localStorage.getItem('kindred-circle-sort') || 'name'; } catch { return 'name'; } })() };
 
-function personCard(c) {
-  const when = c.last_interaction_at ? ago(c.last_interaction_at) : '';
-  return `<a class="person-card" href="contact-profile.html?id=${c.id}">
-    <span style="view-transition-name:person-${c.id};border-radius:50%">${avatar(c.name, c.profile_picture, '', c.avatar_seed)}</span>
-    <div style="min-width:0">
-      <span class="name">${esc(c.name)}${c.is_priority ? icon('starFill', 'Close to you') : ''}</span>
-      <span class="meta">${esc(c.categories.map((x) => x.name).join(', ') || 'No group')}${c.last_interaction_at ? '' : ', no talks saved yet'}</span>
-    </div>
-    ${when ? `<span class="when">${esc(when)}</span>` : ''}</a>`;
+const SORTS = {
+  name: ['Name (A–Z)', (a, b) => a.name.localeCompare(b.name)],
+  recent: ['Recently talked', (a, b) => new Date(b.last_interaction_at || 0) - new Date(a.last_interaction_at || 0)],
+  longest: ['Longest since you talked', (a, b) => new Date(a.last_interaction_at || 0) - new Date(b.last_interaction_at || 0)],
+  birthday: ['Upcoming birthdays', (a, b) => (daysUntilYmd(a.birthday) ?? 999) - (daysUntilYmd(b.birthday) ?? 999)],
+  close: ['Close to you first', (a, b) => (b.is_priority - a.is_priority) || a.name.localeCompare(b.name)],
+};
+
+function personCard(c, i) {
+  const kind = (c.categories[0] && c.categories[0].kind) || 'other';
+  const bday = daysUntilYmd(c.birthday);
+  return `<a class="person-card" href="contact-profile.html?id=${c.id}" style="animation-delay:${Math.min(i, 12) * 25}ms">
+    <span class="pc-cover pc-${esc(kind)}" aria-hidden="true"></span>
+    <span class="pc-avatar" style="view-transition-name:person-${c.id}">${avatar(c.name, c.profile_picture, 'lg', c.avatar_seed)}</span>
+    <span class="pc-body">
+      <span class="name">${esc(c.name)}${c.is_priority ? `<span class="pc-star">${icon('starFill', 'Close to you')}</span>` : ''}</span>
+      <span class="pc-tags">${c.categories.length ? c.categories.slice(0, 2).map((x) => `<span class="tag">${esc(x.name)}</span>`).join('') : '<span class="tag">No group</span>'}</span>
+      <span class="meta">${icon('chat')}${c.last_interaction_at ? `Talked ${esc(ago(c.last_interaction_at))}` : 'No conversations saved yet'}</span>
+      ${bday !== null && bday <= 30 ? `<span class="meta is-soon">${icon('cake')}${bday === 0 ? 'Birthday today' : `Birthday ${esc(inDays(bday).toLowerCase())}`}</span>` : ''}
+    </span>
+  </a>`;
 }
 
 async function loadPeople() {
@@ -26,14 +37,15 @@ async function loadPeople() {
   list.innerHTML = loadingHtml();
   try {
     const { contacts } = await api.get(`/contacts${qs({ category_id: state.categoryId, q: state.q, archived: state.archived ? 1 : '' })}`);
-    $('#count').textContent = `${contacts.length} ${contacts.length === 1 ? 'person' : 'people'}`;
+    $('#count').textContent = `${contacts.length} ${contacts.length === 1 ? 'person' : 'people'}${state.archived ? ' in the archive' : ''}`;
     if (!contacts.length) {
       list.innerHTML = state.q || state.categoryId || state.archived
         ? emptyHtml({ iconName: 'search', title: state.archived ? 'No archived people' : 'Nobody here yet', text: state.archived ? 'People you archive are kept here, out of your suggestions.' : 'Try another group or search.' })
         : emptyHtml({ iconName: 'circle', title: 'Your circle is empty', text: 'Add the people you care about. Just a name is enough to start.', action: '<button class="btn btn-primary" data-add>Add someone</button>' });
       return;
     }
-    list.innerHTML = `<div class="grid-cards people-grid">${contacts.map(personCard).join('')}</div>`;
+    const sorted = [...contacts].sort((SORTS[state.sort] || SORTS.name)[1]);
+    list.innerHTML = `<div class="people-grid">${sorted.map(personCard).join('')}</div>`;
   } catch (err) {
     list.innerHTML = errorHtml(err);
     $('#retry').addEventListener('click', loadPeople);
@@ -45,7 +57,7 @@ async function renderChips() {
   $('#group-chips').innerHTML = `
     <button class="chip" aria-pressed="${!state.categoryId}" data-cat="">Everyone</button>
     ${state.categories.map((c) => `<button class="chip" aria-pressed="${state.categoryId === c.id}" data-cat="${c.id}">${esc(c.name)} <span class="count">${c.member_count}</span></button>`).join('')}
-    <button class="chip" data-manage>${icon('edit')}Manage groups</button>`;
+    <button class="chip chip-ghost" data-manage>${icon('edit')}Manage groups</button>`;
 }
 
 function manageGroups() {
@@ -191,19 +203,22 @@ function importDialog() {
 async function init() {
   const app = $('#app');
   app.innerHTML = `
-    <div class="page-banner scrim-bottom">${banner('community')}<p class="banner-text"><strong>Your people</strong><span>Only you can see this list</span></p></div>
-    <header class="page-head">
-      <div><h1>People</h1><p>Everyone you’d like to stay close to. Only you can see this list.</p></div>
+    <header class="page-head circle-head">
+      <div><p class="eyebrow">${icon('circle')}Only you can see this</p><h1>My Circle</h1><p>The people you want to stay close to — family, friends, partner, colleagues and everyone in between.</p></div>
       <div class="page-actions">
         <button class="btn btn-secondary" data-import>${icon('upload')}Import</button>
         <button class="btn btn-primary" data-add>${icon('plus')}Add a person</button>
       </div>
     </header>
-    <div class="field"><label for="search" class="sr-only">Search your circle</label>
-      <input class="input search" id="search" type="search" placeholder="Search by name, phone or email" autocomplete="off"></div>
-    <div class="chips" id="group-chips" role="group" aria-label="Filter by group" style="margin-bottom:var(--space-4)"></div>
-    <div class="panel-head"><span class="muted" id="count" aria-live="polite"></span>
-      <label class="check" style="min-height:auto"><input type="checkbox" id="archived"><span>Show archived</span></label></div>
+    <div class="circle-tools">
+      <div class="field"><label for="search" class="sr-only">Search your circle</label>
+        <input class="input search" id="search" type="search" placeholder="Search by name, phone or email" autocomplete="off"></div>
+      <div class="field"><label for="sort" class="sr-only">Sort people</label>
+        <select class="select" id="sort">${Object.entries(SORTS).map(([k, [label]]) => `<option value="${k}" ${state.sort === k ? 'selected' : ''}>Sort: ${label}</option>`).join('')}</select></div>
+    </div>
+    <div class="chips scroll" id="group-chips" role="group" aria-label="Filter by group"></div>
+    <div class="circle-meta"><span class="muted" id="count" aria-live="polite"></span>
+      <label class="check"><input type="checkbox" id="archived"><span>Show archived</span></label></div>
     <div id="people"></div>`;
   await renderChips();
   loadPeople();
@@ -211,6 +226,11 @@ async function init() {
   let t;
   $('#search').addEventListener('input', (e) => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value.trim(); loadPeople(); }, 250); });
   $('#archived').addEventListener('change', (e) => { state.archived = e.target.checked; loadPeople(); });
+  $('#sort').addEventListener('change', (e) => {
+    state.sort = e.target.value;
+    try { localStorage.setItem('kindred-circle-sort', state.sort); } catch { /* storage unavailable */ }
+    loadPeople();
+  });
   app.addEventListener('click', (e) => {
     const chip = e.target.closest('[data-cat]');
     if (chip) {

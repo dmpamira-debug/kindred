@@ -66,8 +66,20 @@ export function frequencyLabel(days) {
 export const METHODS = { any: 'No preference', call: 'Phone call', message: 'Text message', whatsapp: 'WhatsApp', email: 'Email', video: 'Video call', in_person: 'In person' };
 export const INTERACTION_TYPES = { call: 'Phone call', message: 'Message', video: 'Video call', in_person: 'Met in person', other: 'Other' };
 export const INITIATORS = { me: 'I reached out', them: 'They reached out', mutual: 'We both did / planned it together', unknown: 'Not sure / skip' };
-export const KIND_LABELS = { family: 'Family', friends: 'Friends', couples: 'Partner & couples', colleagues: 'Colleagues', faith: 'Faith & fellowship', other: 'Other' };
-export const KIND_ICONS = { family: 'family', friends: 'circle', couples: 'heart', colleagues: 'briefcase', faith: 'church', other: 'users' };
+export const KIND_LABELS = { family: 'Family', friends: 'Friends', couples: 'Partner & couples', colleagues: 'Colleagues', faith: 'Faith & fellowship', general: 'Everyone', other: 'Other connections' };
+export const KIND_ICONS = { family: 'family', friends: 'circle', couples: 'heart', colleagues: 'briefcase', faith: 'church', general: 'sparkle', other: 'users' };
+
+/** Days until the next occurrence of a yyyy-mm-dd date (birthdays), in the device's calendar. Handles 29 Feb. */
+export function daysUntilYmd(ymd) {
+  if (!ymd) return null;
+  const [, m, d] = String(ymd).slice(0, 10).split('-').map(Number);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const at = (y) => { const leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; return new Date(y, m - 1, m === 2 && d === 29 && !leap ? 28 : d); };
+  let next = at(today.getFullYear());
+  if (next < today) next = at(today.getFullYear() + 1);
+  return Math.round((next - today) / 86400000);
+}
 
 // ── Avatars ──
 export function initials(name) {
@@ -193,7 +205,7 @@ export const toastError = (err) => toast(err && err.message ? err.message : 'Som
 export function openModal({ title, body, footer = '', onMount, onClose, wide = false }) {
   const dialog = document.createElement('dialog');
   dialog.className = 'modal';
-  if (wide) dialog.style.width = 'min(760px, calc(100vw - 32px))';
+  if (wide) dialog.classList.add('wide');
   const titleId = `m-${Math.random().toString(36).slice(2, 8)}`;
   dialog.setAttribute('aria-labelledby', titleId);
   dialog.innerHTML = `

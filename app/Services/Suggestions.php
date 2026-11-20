@@ -134,6 +134,9 @@ final class Suggestions
                 $lastDay = Dates::localDay($hasHistory ? $c['last_interaction_at'] : $c['created_at'], $tz);
                 $daysSince = Dates::daysBetween($lastDay, $today);
                 $lastByContact[$c['id']] = $hasHistory ? $daysSince : null;
+                // People synced from a phone that the user hasn't sorted into a group (or given a rhythm) are
+                // just part of the address book: no reconnect nudges for them.
+                if (($c['source'] ?? 'manual') === 'phone' && !$c['categories'] && !$c['preferred_contact_frequency'] && !$c['is_priority']) continue;
                 $freq = (int) $c['effective_frequency'];
                 $key = "reconnect:{$c['id']}";
                 if (isset($hidden[$key])) continue;

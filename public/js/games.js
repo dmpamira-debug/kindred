@@ -4,22 +4,16 @@ import { initShell, ctx } from './shell.js';
 import { icon } from './icons.js';
 import { $, esc, loadingHtml, errorHtml, emptyHtml, toast, toastError, copyText, params, KIND_LABELS, KIND_ICONS, fmtDate, busy, openModal, formData, showErrors } from './ui.js';
 import { getContacts, reachOut } from './forms.js';
-import { photo, kindPhoto, banner } from './photos.js';
+import { photo, kindPhoto } from './photos.js';
+import { GAME_CATS, catLabel, formatOf, FORMAT_FILTERS } from './game-meta.js';
 
-const CAT_PHOTO = { '': 'friends-2', family: 'family-2', friends: 'friends', couples: 'couples-2', colleagues: 'colleagues-2', faith: 'faith' };
-const CAT_TEXT = { '': 'Every game', family: 'Around the table', friends: 'Laughs and real talk', couples: 'Just the two of you', colleagues: 'Break the ice', faith: 'Bible trivia & fellowship' };
-
-const CATS = ['family', 'friends', 'couples', 'colleagues', 'faith'];
-const TYPE_LABEL = {
-  trivia: 'Quiz', conversation: 'Conversation', would_you_rather: 'Would you rather', guess: 'Guessing game', story: 'Story',
-  two_truths: 'Icebreaker', challenge: 'Team challenge', gratitude: 'Gratitude', prayer: 'Prayer',
-};
-const state = { tab: location.hash === '#games' ? 'games' : location.hash === '#join' ? 'join' : 'starters', category: params().get('category') || '', seen: [] };
+const CATS = GAME_CATS.map((c) => c.id);
+const state = { tab: location.hash === '#starters' ? 'starters' : location.hash === '#join' ? 'join' : 'games', category: params().get('category') || '', format: '', seen: [], data: null, hist: null };
 
 function tabs() {
-  return `<div class="tabs" role="tablist" aria-label="Talk and Play">
-    ${[['starters', 'What to say'], ['games', 'Games'], ['join', 'Join a game']].map(([id, label]) => `
-      <button role="tab" id="tab-${id}" aria-controls="panel" aria-selected="${state.tab === id}" data-tab="${id}">${label}</button>`).join('')}
+  return `<div class="tabs" role="tablist" aria-label="Games">
+    ${[['games', 'Games', 'dice'], ['starters', 'What to say', 'chat'], ['join', 'Join a game', 'qr']].map(([id, label, ic]) => `
+      <button role="tab" id="tab-${id}" aria-controls="panel" aria-selected="${state.tab === id}" data-tab="${id}">${icon(ic)}${label}</button>`).join('')}
   </div>`;
 }
 
@@ -33,7 +27,7 @@ async function renderStarters() {
         <h2 id="gen-h">Find something to say</h2>
         <form id="st-form" class="form-grid">
           <div class="field"><label for="st-person">For</label><select class="select" id="st-person" name="contact_id"><option value="">Anyone</option>${contacts.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div>
-          <div class="field"><label for="st-kind">Relationship</label><select class="select" id="st-kind" name="kind"><option value="">Based on the person / any</option>${CATS.map((k) => `<option value="${k}">${esc(KIND_LABELS[k])}</option>`).join('')}</select></div>
+          <div class="field"><label for="st-kind">Relationship</label><select class="select" id="st-kind" name="kind"><option value="">Based on the person / any</option>${CATS.filter((k) => k !== 'general').map((k) => `<option value="${k}">${esc(catLabel(k))}</option>`).join('')}</select></div>
           <fieldset class="field span-2" style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:8px">Tone</legend>
             <div class="chips"><label class="chip"><input type="radio" name="depth" value="light" checked> Light and easy</label><label class="chip"><input type="radio" name="depth" value="meaningful"> Meaningful</label></div></fieldset>
         </form>
@@ -94,49 +88,93 @@ async function loadSaved() {
 }
 
 // ── Games ──
+function gameCard(g, i) {
+  const f = formatOf(g);
+  return `<article class="game-card" style="animation-delay:${Math.min(i, 12) * 25}ms">
+    <a class="cover" href="game-play.html?slug=${esc(g.slug)}" tabindex="-1" aria-hidden="true">${photo(kindPhoto(g.category, i), { sizes: '(min-width: 1100px) 24vw, (min-width: 700px) 45vw, 90vw' })}
+      <span class="cover-tags"><span class="tag">${icon(f.icon)}${esc(f.label)}</span>${g.is_scored ? '<span class="tag">Scored</span>' : ''}</span></a>
+    <div class="gc-body">
+      <span class="play-cat">${esc(catLabel(g.category))} · ${g.question_count} cards</span>
+      <h3><a href="game-play.html?slug=${esc(g.slug)}">${esc(g.title)}</a></h3>
+      <p>${esc(g.description)}</p>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-sm" href="game-play.html?slug=${esc(g.slug)}">${icon('play')}Play here</a>
+        ${g.supports_group ? `<button class="btn btn-secondary btn-sm" data-group-game="${esc(g.slug)}" data-title="${esc(g.title)}" aria-label="Play ${esc(g.title)} as a group on everyone’s phones">${icon('qr')}Group play</button>` : ''}
+      </div>
+    </div></article>`;
+}
+
+function gamesListHtml() {
+  const games = state.data.games.filter((g) => (!state.category || g.category === state.category) && (!state.format || formatOf(g).label === state.format));
+  if (!games.length) return `<div class="panel">${emptyHtml({ iconName: 'dice', title: 'No games in this mix', text: 'Try another format or category.', action: '<button class="btn btn-secondary" data-fmt="">Show all formats</button>' })}</div>`;
+  if (state.category || state.format) return `<div class="games-grid">${games.map(gameCard).join('')}</div>`;
+  return GAME_CATS.map((c) => {
+    const list = games.filter((g) => g.category === c.id);
+    if (!list.length) return '';
+    return `<section class="game-shelf" aria-labelledby="h-${c.id}">
+      <div class="section-head"><h2 id="h-${c.id}">${esc(c.label)}</h2><button class="link btn-link" data-cat="${c.id}">See all ${list.length}${icon('arrow')}</button></div>
+      <div class="carousel">${list.map(gameCard).join('')}</div></section>`;
+  }).join('');
+}
+
+function formatChipsHtml() {
+  const inCat = state.data.games.filter((g) => !state.category || g.category === state.category);
+  const present = new Set(inCat.map((g) => formatOf(g).label));
+  const formats = FORMAT_FILTERS.filter((f) => present.has(f));
+  return `<button class="chip" data-fmt="" aria-pressed="${!state.format}">All formats</button>
+    ${formats.map((f) => `<button class="chip" data-fmt="${esc(f)}" aria-pressed="${state.format === f}">${esc(f)}</button>`).join('')}`;
+}
+
+function refreshGames() {
+  $('#fmt-chips').innerHTML = formatChipsHtml();
+  $('#games-list').innerHTML = gamesListHtml();
+  $('#games-list').classList.remove('fade-in');
+  void $('#games-list').offsetWidth;
+  $('#games-list').classList.add('fade-in');
+  document.querySelectorAll('[data-cat]').forEach((t) => { if (t.classList.contains('tile')) t.setAttribute('aria-pressed', String(t.dataset.cat === state.category)); });
+}
+
 async function renderGames() {
   const panel = $('#panel');
-  panel.innerHTML = loadingHtml();
-  let data;
-  let hist;
+  panel.innerHTML = loadingHtml('Shuffling the decks…');
   try {
-    [data, hist] = await Promise.all([api.get(`/games${qs({ category: state.category })}`), api.get('/games/history')]);
+    if (!state.data) [state.data, state.hist] = await Promise.all([api.get('/games'), api.get('/games/history')]);
   } catch (err) { panel.innerHTML = errorHtml(err); $('#retry').onclick = renderGames; return; }
+  if (state.category && !CATS.includes(state.category)) state.category = '';
+  const { data, hist } = state;
   const moods = Object.entries(data.moods);
   panel.innerHTML = `
-    ${ctx.prefs && !ctx.prefs.games_enabled ? `<div class="banner info">${icon('info')} Games are turned off in your settings, but you can still play here any time.</div>` : ''}
-    <section class="panel" aria-labelledby="mood-h">
-      <h2 id="mood-h">Quick play</h2>
-      <p class="muted">Pick a mood and get a mixed deck of questions${state.category ? ` for ${esc(KIND_LABELS[state.category].toLowerCase())}` : ''}. Skip anything you like.</p>
-      <div class="chips">${moods.map(([k, v]) => `<a class="chip" href="game-play.html${qs({ mood: k, category: state.category })}">${esc(v)}</a>`).join('')}</div>
-    </section>
-    <div class="tiles" role="group" aria-label="Choose who you’re playing with">
-      ${['', ...CATS].map((k) => `<button type="button" class="tile scrim-bottom" aria-pressed="${state.category === k}" data-cat="${k}">${photo(CAT_PHOTO[k], { sizes: '(min-width: 1100px) 16vw, 42vw' })}
-        <span class="tile-label"><strong>${esc(k ? KIND_LABELS[k] : 'All games')}</strong><span>${esc(CAT_TEXT[k])}</span></span></button>`).join('')}
+    ${ctx.prefs && !ctx.prefs.games_enabled ? `<div class="banner info">${icon('info')} Games are hidden from Home in your settings, but you can play here any time.</div>` : ''}
+    <div class="cat-tiles" role="group" aria-label="Who are you playing with?">
+      <button type="button" class="tile scrim-bottom" data-cat="" aria-pressed="${!state.category}">${photo('hero', { sizes: '(min-width: 1100px) 14vw, 40vw' })}
+        <span class="tile-label"><strong>All games</strong><span>${data.games.length} games</span></span></button>
+      ${GAME_CATS.map((c) => `<button type="button" class="tile scrim-bottom" data-cat="${c.id}" aria-pressed="${state.category === c.id}">${photo(c.photo, { sizes: '(min-width: 1100px) 14vw, 40vw' })}
+        <span class="tile-label"><strong>${esc(c.label)}</strong><span>${esc(c.text)}</span></span></button>`).join('')}
     </div>
-    ${CATS.filter((k) => !state.category || state.category === k).map((k) => {
-      const games = data.games.filter((g) => g.category === k);
-      if (!games.length) return '';
-      return `<section class="game-row" aria-labelledby="h-${k}"><h2 id="h-${k}">${esc(KIND_LABELS[k])}</h2>
-        <div class="carousel ${state.category ? 'is-grid' : ''}">${games.map((g, i) => `
-          <article class="game-card">
-            <a class="cover scrim-bottom" href="game-play.html?slug=${esc(g.slug)}" aria-label="Play ${esc(g.title)}">${photo(kindPhoto(k, i), { sizes: '(min-width: 1000px) 24vw, 70vw' })}
-              <span class="cover-tags"><span class="tag">${esc(TYPE_LABEL[g.game_type])}</span>${g.is_scored ? '<span class="tag">Scored</span>' : ''}</span></a>
-            <h3>${esc(g.title)}</h3><p>${esc(g.description)}</p>
-            <div class="btn-row">
-              <a class="btn btn-primary btn-sm" href="game-play.html?slug=${esc(g.slug)}">${icon('play')}Play here</a>
-              ${g.supports_group ? `<button class="btn btn-secondary btn-sm" data-group-game="${esc(g.slug)}" data-title="${esc(g.title)}">${icon('qr')}Group</button>` : ''}
-            </div></article>`).join('')}</div></section>`;
-    }).join('')}
-    <section class="panel" aria-labelledby="hist-h"><h2 id="hist-h">Recently played</h2>
+    <section class="quick-play" aria-labelledby="mood-h">
+      <div><p class="eyebrow">${icon('sparkle')}Quick play</p><h2 id="mood-h">Not sure what to play?</h2>
+        <p>Pick a mood for a mixed deck of questions from several games. Skip anything you like.</p></div>
+      <div class="chips">${moods.map(([k, v]) => `<a class="chip" href="game-play.html${qs({ mood: k, category: state.category && state.category !== 'general' ? state.category : undefined })}">${esc(v)}</a>`).join('')}</div>
+    </section>
+    <div class="chips scroll fmt-chips" id="fmt-chips" role="group" aria-label="Filter by format">${formatChipsHtml()}</div>
+    <div id="games-list">${gamesListHtml()}</div>
+    <section class="panel" aria-labelledby="hist-h" style="margin-top:var(--space-6)"><h2 id="hist-h">Recently played</h2>
       ${hist.plays.length || hist.sessions.length ? `<ul class="list">
-        ${hist.sessions.map((s) => `<li>${icon('qr')}<div class="grow"><span class="title">${esc(s.title)} (group, code ${esc(s.session_code)})</span><span class="meta">${esc(fmtDate(s.created_at))}, ${s.participants} player${s.participants === 1 ? '' : 's'}, ${s.status === 'finished' ? 'finished' : 'open'}</span></div>${s.status !== 'finished' ? `<a class="btn btn-secondary btn-sm" href="game-session.html?id=${s.id}">Open</a>` : ''}</li>`).join('')}
-        ${hist.plays.map((p) => `<li>${icon('dice')}<div class="grow"><span class="title">${esc(p.title)}</span><span class="meta">${esc(fmtDate(p.played_at))}${p.contact_name ? ` with ${esc(p.contact_name)}` : ''}${p.summary ? `, ${esc(p.summary)}` : ''}</span></div></li>`).join('')}
-      </ul>` : '<p class="muted">Games you finish will be listed here.</p>'}
+        ${hist.sessions.map((s) => `<li><span class="date-icon small">${icon('qr')}</span><div class="grow"><span class="title">${esc(s.title)} <span class="tag">Group · ${esc(s.session_code)}</span></span><span class="meta">${esc(fmtDate(s.created_at))}, ${s.participants} player${s.participants === 1 ? '' : 's'}, ${s.status === 'finished' ? 'finished' : 'open'}</span></div>${s.status !== 'finished' ? `<a class="btn btn-secondary btn-sm" href="game-session.html?id=${s.id}">Open</a>` : ''}</li>`).join('')}
+        ${hist.plays.map((p) => `<li><span class="date-icon small">${icon('dice')}</span><div class="grow"><span class="title">${esc(p.title)}</span><span class="meta">${esc(fmtDate(p.played_at))}${p.contact_name ? ` with ${esc(p.contact_name)}` : ''}${p.summary ? `, ${esc(p.summary)}` : ''}</span></div><a class="btn btn-quiet btn-sm" href="game-play.html?slug=${esc(p.slug)}">Play again</a></li>`).join('')}
+      </ul>` : '<p class="muted">Games you finish will be listed here, so you can pick up a favourite again.</p>'}
     </section>`;
   panel.onclick = (e) => {
     const c = e.target.closest('[data-cat]');
-    if (c) { state.category = c.dataset.cat; history.replaceState(null, '', `${location.pathname}${qs({ category: state.category })}#games`); renderGames(); }
+    if (c) {
+      state.category = c.dataset.cat;
+      state.format = '';
+      history.replaceState(null, '', `${location.pathname}${qs({ category: state.category || undefined })}#games`);
+      refreshGames();
+      if (!c.classList.contains('tile')) $('.cat-tiles').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    const f = e.target.closest('[data-fmt]');
+    if (f) { state.format = f.dataset.fmt; refreshGames(); }
     const g = e.target.closest('[data-group-game]');
     if (g) startGroupGame(g.dataset.groupGame, g.dataset.title);
   };
@@ -187,8 +225,9 @@ function show() {
 
 function init() {
   $('#app').innerHTML = `
-    <div class="page-banner scrim-bottom">${banner('friends-2')}<p class="banner-text"><strong>Talk &amp; Play</strong><span>Something to say, or a game to play together</span></p></div>
-    <header class="page-head"><div><h1>Talk &amp; Play</h1><p>Get an idea for what to say, or pick a game to play together.</p></div></header>
+    <header class="page-head games-head">
+      <div><p class="eyebrow">${icon('dice')}Conversations &amp; games</p><h1>Play together</h1><p>Games and questions for every kind of relationship — on one phone, around a table, or as a group on everyone’s phones.</p></div>
+    </header>
     ${tabs()}<div id="panel" role="tabpanel"></div>`;
   $('.tabs').addEventListener('click', (e) => {
     const t = e.target.closest('[data-tab]');
@@ -212,4 +251,3 @@ function init() {
 }
 
 initShell({ active: 'connect' }).then(init).catch((e) => { if (e.message !== 'redirecting') toastError(e); });
-void emptyHtml;

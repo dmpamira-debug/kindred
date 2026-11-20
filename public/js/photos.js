@@ -30,6 +30,7 @@ const BY_KIND = {
   couples: ['couples', 'couples-2'],
   colleagues: ['colleagues-2', 'colleagues'],
   faith: ['faith', 'faith-2'],
+  general: ['friends-2', 'hero'],
   other: ['community', 'memories'],
 };
 

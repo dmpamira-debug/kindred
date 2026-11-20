@@ -22,13 +22,13 @@ function safeNext() {
     <section class="auth-art scrim-bottom" aria-hidden="true">
       ${slideshow(isRegister ? ['community', 'hero', 'couples'] : ['hero', 'couples-2', 'friends-2'], { sizes: '(min-width: 860px) 50vw, 100vw' })}
       <a class="brand" href="./">${BRAND_MARK}<span class="brand-name">Kindred</span></a>
-      <div style="flex:1"></div>
-      <blockquote>${isRegister ? 'Let’s make staying connected easier.' : 'Welcome back. Who’s on your mind today?'}</blockquote>
+      <div class="auth-spacer"></div>
+      <blockquote>${isRegister ? 'Life gets busy. <em>Make time</em> for the people who matter.' : 'Welcome back. <em>Who’s on your mind</em> today?'}</blockquote>
       <p class="art-extra">A private place to remember the people who matter — and gentle nudges to reach out when life gets busy.</p>
     </section>
     <main class="auth-form-wrap" id="main">
       <form class="auth-form" id="auth-form" novalidate>
-        <div style="display:flex;justify-content:flex-end">${themeButton()}</div>
+        <div class="auth-top">${themeButton()}</div>
         <h1>${isRegister ? 'Create your account' : 'Sign in'}</h1>
         <p class="muted">${isRegister ? 'It takes less than a minute.' : 'Good to see you again.'}</p>
         ${isRegister ? `<div class="field"><label for="name">Your name</label><input class="input" id="name" name="name" autocomplete="name" required maxlength="100"></div>` : ''}

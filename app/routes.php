@@ -68,6 +68,11 @@ return static function (Router $r): void {
     $r->get('/contacts', [Circle::class, 'listContacts'], $auth);
     $r->post('/contacts', [Circle::class, 'createContact'], $with(S::contact()));
     $r->post('/contacts/import', [Circle::class, 'bulkImport'], $with(S::contactBulk()));
+    // Automatic address-book sync from the mobile app (registered before /contacts/{id}).
+    $r->post('/contacts/sync', [Circle::class, 'phoneSync'], $with(S::phoneSync()));
+    $r->get('/contacts/sync', [Circle::class, 'phoneSyncState'], $auth);
+    $r->get('/contacts/sync/devices', [Circle::class, 'phoneDevices'], $auth);
+    $r->post('/contacts/sync/disconnect', [Circle::class, 'phoneDisconnect'], $with(S::phoneDisconnect()));
     $r->get('/contacts/{id}', [Circle::class, 'getContact'], $auth);
     $r->patch('/contacts/{id}', [Circle::class, 'updateContact'], $with(V::partial(S::contact())));
     $r->post('/contacts/{id}/archive', [Circle::class, 'archiveContact'], $with(S::archive()));

@@ -300,6 +300,12 @@ test('10. A user can play a game (local deck, custom card, history, mood deck)',
     $r = $A->get('/games');
     ok(count($r['body']['games']) >= 25, 'at least 25 games');
     foreach (['family', 'friends', 'couples', 'colleagues', 'faith'] as $cat) ok(in_array($cat, array_column($r['body']['games'], 'category'), true), $cat);
+    $types = array_column($r['body']['games'], 'game_type');
+    foreach (['never_have_i_ever', 'most_likely', 'hot_seat', 'this_or_that', 'complete_sentence', 'two_truths', 'would_you_rather', 'trivia'] as $t) ok(in_array($t, $types, true), "format $t");
+    ok(in_array('general', array_column($r['body']['games'], 'category'), true), 'games for everyone');
+    eq(count($A->get('/games?category=general')['body']['games']) >= 7, true, 'category filter');
+    $tot = $A->get('/games/this-or-that/deck?count=3')['body']['questions'];
+    eq(count($tot[0]['options']), 2, 'this-or-that has two options');
     $r = $A->get('/games/bible-trivia/deck?count=5');
     eq(count($r['body']['questions']), 5);
     foreach ($r['body']['questions'] as $q) ok(in_array($q['correct_answer'], $q['options'], true), 'answer among options');
@@ -391,6 +397,64 @@ test('12. A user cannot access another user’s private information', function (
     st((new Client())->raw('GET', $memory['image_path']), 404, 'or to guests');
     eq(count($B->get("/interactions?contact_id={$friend['id']}")['body']['interactions']), 0);
     eq($A->get("/contacts/{$family['id']}")['body']['contact']['name'], 'Mama Grace', 'data untouched');
+});
+
+test('16. Phone contacts sync automatically (create, link, update, keep Kindred edits, delete, isolation)', function () use ($A, $B) {
+    $C = new Client();
+    st($C->post('/auth/register', ['name' => 'Sync Tester', 'email' => 'sync@example.com', 'password' => 'sync-password-1', 'timezone' => 'Africa/Kigali']), 201);
+    $dev = 'android-test-device-01';
+    // Someone already added by hand: the phone entry with the same number links to them instead of duplicating.
+    $manual = $C->post('/contacts', ['name' => 'Aline M.', 'phone' => '0788 123 456'])['body']['contact'];
+    $r = $C->post('/contacts/sync', ['device_id' => $dev, 'platform' => 'android', 'device_name' => 'Pixel', 'upserts' => [
+        ['ref' => '1', 'name' => 'Aline Mukamana', 'phones' => ['+250 788 123 456'], 'emails' => ['ALINE@example.com'], 'birthday' => '--03-14'],
+        ['ref' => '2', 'name' => 'Eric Plumber', 'phones' => ['+250 722 000 111']],
+        ['ref' => '3', 'name' => 'Grace', 'phones' => ['+250 733 444 555'], 'birthday' => '1995-07-02'],
+        ['ref' => '4', 'name' => '   ', 'phones' => ['12345']],
+    ]]);
+    st($r, 200);
+    eq([$r['body']['created'], $r['body']['linked'], $r['body']['skipped']], [2, 1, 1], 'created/linked/skipped');
+    $links = array_column($r['body']['links'], 'contact_id', 'ref');
+    eq($links['1'], $manual['id'], 'linked by phone number');
+    $aline = $C->get("/contacts/{$manual['id']}")['body']['contact'];
+    eq($aline['name'], 'Aline M.', 'existing name kept');
+    eq($aline['email'], 'aline@example.com', 'missing email filled in');
+    eq([$aline['birthday'], $aline['birthday_has_year']], ['2000-03-14', 0], 'birthday without year');
+    $grace = $C->get("/contacts/{$links['3']}")['body']['contact'];
+    eq([$grace['source'], $grace['phone_links']], ['phone', 1]);
+    ok(array_filter($C->get('/dates')['body']['dates'], fn ($d) => $d['contact_id'] === $links['3'] && $d['date_type'] === 'birthday'), 'birthday mirrored into dates');
+    eq(count($C->get('/contacts')['body']['contacts']), 3);
+
+    // Re-sending the same entries changes nothing; a name change on the phone flows through…
+    $r = $C->post('/contacts/sync', ['device_id' => $dev, 'upserts' => [['ref' => '2', 'name' => 'Eric Plumber', 'phones' => ['+250 722 000 111']], ['ref' => '3', 'name' => 'Grace Uwase', 'phones' => ['+250 733 444 555'], 'birthday' => '1995-07-02']]]);
+    eq([$r['body']['unchanged'], $r['body']['updated']], [1, 1]);
+    eq($C->get("/contacts/{$links['3']}")['body']['contact']['name'], 'Grace Uwase');
+    // …but an edit made in Kindred wins over later phone changes to that field.
+    $C->patch("/contacts/{$links['3']}", ['name' => 'Auntie Grace']);
+    $C->post('/contacts/sync', ['device_id' => $dev, 'upserts' => [['ref' => '3', 'name' => 'Grace U.', 'phones' => ['+250 733 999 999'], 'birthday' => '1995-07-02']]]);
+    $g = $C->get("/contacts/{$links['3']}")['body']['contact'];
+    eq([$g['name'], $g['phone']], ['Auntie Grace', '+250 733 999 999'], 'Kindred name kept, phone number updated');
+
+    // Unsorted synced people don't get reconnect nudges.
+    $keys = array_column($C->get('/suggestions')['body']['suggestions'], 'key');
+    ok(!in_array("reconnect:{$links['2']}", $keys, true), 'no nudge for an unsorted phone contact');
+
+    // Deleting on the phone: untouched people go, people with history stay.
+    $C->post('/interactions', ['contact_id' => $links['3'], 'interaction_date' => gmdate('Y-m-d\TH:i:s\Z', time() - 3600)]);
+    $r = $C->post('/contacts/sync', ['device_id' => $dev, 'removed' => ['2', '3', 'unknown-ref']]);
+    eq([$r['body']['removed'], $r['body']['kept']], [1, 1]);
+    st($C->get("/contacts/{$links['2']}"), 404, 'untouched synced person removed');
+    st($C->get("/contacts/{$links['3']}"), 200, 'person with a recorded conversation kept');
+
+    // State for a reinstalled app, device list, other users can't see any of it, and disconnecting.
+    eq(array_column($C->get("/contacts/sync?device_id=$dev")['body']['links'], 'ref'), ['1']);
+    eq($C->get('/contacts/sync/devices')['body']['devices'][0]['contacts'], 1);
+    eq($B->get("/contacts/sync?device_id=$dev")['body']['links'], [], 'another account sees nothing');
+    st($B->post('/contacts/sync', ['device_id' => 'x']), 400, 'invalid device id rejected');
+    st($C->post('/contacts/sync', ['device_id' => $dev, 'upserts' => array_fill(0, 251, ['ref' => 'a', 'name' => 'b'])]), 400, 'batch size limit');
+    st((new Client())->post('/contacts/sync', ['device_id' => $dev]), 401, 'needs sign-in');
+    eq($C->post('/contacts/sync/disconnect', ['device_id' => $dev, 'remove_people' => true])['body'], ['removed' => 0, 'kept' => 1]);
+    eq($C->get('/contacts/sync/devices')['body']['devices'], []);
+    st($C->get("/contacts/{$manual['id']}"), 200, 'hand-added person never removed');
 });
 
 test('Notifications are generated once (deduplicated) and can be read', function () use ($A, &$aUser) {

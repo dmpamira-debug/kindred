@@ -36,7 +36,7 @@ function render() {
           <h2 id="f-h">What Kindred helps with</h2>
           ${sw('gentle_reminders', 'Gentle reconnect suggestions', 'Ideas for people you haven’t spoken to in a while.', prefs)}
           ${sw('birthday_reminders', 'Birthday reminders', 'Shown a few days before each birthday.', prefs)}
-          ${sw('conversation_suggestions', 'Conversation suggestions', 'Conversation starters on profiles and in Talk & Play.', prefs)}
+          ${sw('conversation_suggestions', 'Conversation suggestions', 'Conversation starters on profiles and in Games.', prefs)}
           ${sw('games_enabled', 'Games and activities', 'Show game ideas on Home.', prefs)}
           <div class="field" style="margin-top:var(--space-4)"><label for="maxs">Suggestions on Home each day</label>
             <select class="select" id="maxs" data-pref-select="max_daily_suggestions">${[1, 2, 3, 4, 5, 7, 10].map((n) => `<option ${n === prefs.max_daily_suggestions ? 'selected' : ''}>${n}</option>`).join('')}</select></div>

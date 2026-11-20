@@ -46,22 +46,26 @@ function render() {
 
   const kind = (c.categories[0] && c.categories[0].kind) || 'other';
   app.innerHTML = `
-    <div class="profile-cover">${banner(kindPhoto(kind, c.id))}<a class="cover-back" href="circle.html" aria-label="Back to all people">${icon('back')}</a></div>
-    <section aria-label="${esc(c.name)}">
-      <div class="profile-head on-cover">
-        <button class="icon-btn" style="width:auto;height:auto;border-radius:50%;padding:0;view-transition-name:person-${c.id}" data-photo aria-label="Change picture">${avatar(c.name, c.profile_picture, 'lg', c.avatar_seed)}</button>
+    <div class="profile-cover scrim-bottom">${banner(kindPhoto(kind, c.id))}<a class="cover-back" href="circle.html" aria-label="Back to My Circle">${icon('back')}</a></div>
+    <section class="profile-card" aria-label="${esc(c.name)}">
+      <div class="pf-top">
+        <button class="pf-avatar" style="view-transition-name:person-${c.id}" data-photo aria-label="Change picture">${avatar(c.name, c.profile_picture, 'xl', c.avatar_seed)}<span class="pf-cam">${icon('camera')}</span></button>
+        <div class="pf-id">
+          <h1 class="profile-name">${esc(c.name)}
+            <button class="icon-btn pf-star" data-priority aria-pressed="${Boolean(c.is_priority)}" aria-label="${c.is_priority ? 'Marked as close to you' : 'Mark as close to you'}" title="Close to you">${icon(c.is_priority ? 'starFill' : 'star')}</button></h1>
+          <div class="pf-tags">${c.categories.length ? c.categories.map((x) => `<span class="tag tag-sage">${esc(x.name)}</span>`).join('') : '<span class="tag">No group</span>'}
+            ${c.birthday ? `<span class="tag tag-accent">${icon('cake')}${esc(fmtYmd(c.birthday, { year: false }))}</span>` : ''}</div>
+          <p class="profile-sub">${c.last_interaction_at ? `Last talked ${esc(ago(c.last_interaction_at))}` : 'No conversations saved yet'}${c.last_met_at ? ` · last met ${esc(ago(c.last_met_at))}` : ''}</p>
+        </div>
         <div class="profile-stats">
           <div><b>${interactions.length}</b><span>talks</span></div>
           <div><b>${memories.length}</b><span>memories</span></div>
           <div><b>${dates.length}</b><span>dates</span></div>
         </div>
       </div>
-      <h1 class="profile-name">${esc(c.name)}
-        <button class="icon-btn" style="width:32px;height:32px" data-priority aria-pressed="${Boolean(c.is_priority)}" aria-label="${c.is_priority ? 'Marked as close to you' : 'Mark as close to you'}" title="Close to you">${icon(c.is_priority ? 'starFill' : 'star')}</button></h1>
-      <p class="profile-sub">${esc(c.categories.map((x) => x.name).join(', ') || 'No group')}. ${c.last_interaction_at ? `Last talked ${esc(ago(c.last_interaction_at))}` : 'No talks saved yet'}${c.last_met_at ? `, last met ${esc(ago(c.last_met_at))}` : ''}.</p>
       <div class="profile-actions">
         <button class="btn btn-primary" data-reach>${icon('message')}Message or call</button>
-        <button class="btn btn-secondary" data-log>${icon('check')}I talked to them</button>
+        <button class="btn btn-secondary" data-log>${icon('check')}Log a conversation</button>
         <span class="menu-wrap"><button class="btn btn-secondary" data-more aria-label="More options">${icon('more')}</button></span>
       </div>
     </section>
@@ -73,8 +77,8 @@ function render() {
           <div class="panel-head"><h2 id="st-h">Not sure what to say?</h2>
             <div class="chips" role="group" aria-label="Tone"><button class="chip" aria-pressed="true" data-depth="light">Light</button><button class="chip" aria-pressed="false" data-depth="meaningful">Meaningful</button></div></div>
           <div id="starter"><div class="starter-card on-photo is-intro">${photo(kindPhoto(kind, c.id + 1), { sizes: '(min-width: 1000px) 55vw, 100vw' })}
-            <p style="margin:0 0 var(--space-3);font-size:var(--text-lg);font-weight:600">Get an idea for what to say to ${esc(c.name.split(' ')[0])}.</p>
-            <div><button class="btn btn-secondary" style="background:#fff;color:#000" data-starter>${icon('sparkle')}Suggest something</button></div></div></div>
+            <p class="starter-intro">Get an idea for what to say to ${esc(c.name.split(' ')[0])}.</p>
+            <div><button class="btn btn-light" data-starter>${icon('sparkle')}Suggest something</button></div></div></div>
         </section>
 
         <section class="panel" aria-labelledby="tl-h">
@@ -82,7 +86,7 @@ function render() {
           ${interactions.length ? `<ul class="timeline">${interactions.map((i) => `<li>
               <div class="btn-row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start">
                 <div><strong>${esc(INTERACTION_TYPES[i.interaction_type])}</strong>${i.is_meaningful ? ' <span class="tag tag-ok">Meaningful</span>' : ''}
-                  <div class="meta subtle">${esc(fmtDateTime(i.interaction_date))}${i.initiated_by !== 'unknown' ? `, ${esc(INITIATORS[i.initiated_by].toLowerCase())}` : ''}</div>
+                  <div class="meta subtle">${esc(fmtDateTime(i.interaction_date))}${i.initiated_by !== 'unknown' ? `, ${esc(INITIATORS[i.initiated_by].replace(/^(?!I )./, (ch) => ch.toLowerCase()))}` : ''}</div>
                   ${i.description ? `<p style="margin:4px 0 0">${esc(i.description)}</p>` : ''}</div>
                 <button class="icon-btn" data-del-int="${i.id}" aria-label="Delete this record">${icon('trash')}</button></div></li>`).join('')}</ul>`
             : `<p class="muted">Record calls, messages and visits to see your history together. Kindred never reads your messages.</p>`}

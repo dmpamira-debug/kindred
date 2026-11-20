@@ -71,7 +71,7 @@ function render() {
     finished: '<a class="btn btn-primary" href="games.html#games">Back to games</a>',
   }[s.status];
   app.innerHTML = `
-    <a class="btn btn-quiet" href="games.html#games">${icon('back')}Talk &amp; Play</a>
+    <a class="btn btn-quiet" href="games.html#games">${icon('back')}Games</a>
     <header class="page-head show-title"><div><h1>${esc(s.game.title)}</h1><p>${esc(s.game.instructions || '')}</p></div>
       <div class="page-actions">${controls}${s.status !== 'finished' ? '<button class="btn btn-secondary" data-ctl="end">End game</button>' : ''}</div></header>
     <div class="grid-2">

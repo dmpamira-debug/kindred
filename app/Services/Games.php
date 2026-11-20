@@ -12,7 +12,7 @@ use App\Core\HttpError;
  */
 final class Games
 {
-    public const CATEGORIES = ['family', 'friends', 'couples', 'colleagues', 'faith'];
+    public const CATEGORIES = ['general', 'friends', 'couples', 'family', 'colleagues', 'faith'];
     public const MOODS = [
         'quick' => 'Quick questions', 'funny' => 'Funny questions', 'light' => 'Light conversations', 'personal' => 'Personal conversations',
         'deep' => 'Deep conversations', 'memory' => 'Memory Lane', 'wyr' => 'Would You Rather?', 'guess' => 'Guess About Me', 'story' => 'Story Time',

@@ -12,7 +12,8 @@ final class Contacts
     private const SUMMARY_SELECT = '
       SELECT c.id, c.name, c.profile_picture, c.avatar_seed, c.phone, c.email, c.birthday, c.birthday_has_year,
              c.preferred_contact_method, c.preferred_contact_frequency, c.is_priority, c.is_archived,
-             c.notes, c.interests, c.conversation_topics, c.created_at, c.updated_at,
+             c.notes, c.interests, c.conversation_topics, c.source, c.created_at, c.updated_at,
+             (SELECT COUNT(*) FROM contact_device_links l WHERE l.contact_id = c.id) AS phone_links,
              (SELECT MAX(i.interaction_date) FROM interactions i WHERE i.contact_id = c.id) AS last_interaction_at,
              (SELECT MAX(i.interaction_date) FROM interactions i WHERE i.contact_id = c.id AND i.interaction_type = \'in_person\') AS last_met_at,
              (SELECT MIN(rc.default_frequency_days) FROM contact_category_assignments a
@@ -20,7 +21,7 @@ final class Contacts
         FROM contacts c';
 
     private const FIELDS = ['name', 'phone', 'email', 'birthday', 'birthday_has_year', 'preferred_contact_method',
-        'preferred_contact_frequency', 'is_priority', 'notes', 'interests', 'conversation_topics', 'profile_picture', 'avatar_seed', 'is_archived'];
+        'preferred_contact_frequency', 'is_priority', 'notes', 'interests', 'conversation_topics', 'profile_picture', 'avatar_seed', 'is_archived', 'source'];
 
     private static function attachCategories(int $userId, array $contacts): array
     {
@@ -77,7 +78,7 @@ final class Contacts
     }
 
     /** Keep the person's birthday mirrored in important_dates (one place for every upcoming date). */
-    private static function syncBirthday(int $userId, int $contactId, string $name, ?string $birthday): void
+    public static function syncBirthday(int $userId, int $contactId, string $name, ?string $birthday): void
     {
         $existing = Db::value("SELECT id FROM important_dates WHERE contact_id = ? AND user_id = ? AND date_type = 'birthday' LIMIT 1", [$contactId, $userId]);
         if (!$birthday) {

@@ -137,6 +137,34 @@ final class Schemas
         ];
     }
 
+    /** One batch from the mobile app's automatic contact sync. Entries are cleaned one by one in PhoneSync. */
+    public static function phoneSync(): array
+    {
+        return [
+            'device_id' => self::deviceId(),
+            'device_name' => V::optText(80, 'Device name'),
+            'platform' => V::enum(['android', 'ios', 'other'])->optional(),
+            'upserts' => V::list([
+                'ref' => V::text(191, 'Reference'),
+                'name' => V::optText(300, 'Name'),
+                'phones' => V::list(V::optText(60, 'Phone'), 20, 0, null, 'Phones')->optional(),
+                'emails' => V::list(V::optText(254, 'Email'), 20, 0, null, 'Emails')->optional(),
+                'birthday' => V::optText(10, 'Birthday'),
+            ], \App\Services\PhoneSync::MAX_UPSERTS, 0, null, 'Contacts')->default([]),
+            'removed' => V::list(V::text(191, 'Reference'), \App\Services\PhoneSync::MAX_REMOVED, 0, null, 'Removed')->default([]),
+        ];
+    }
+
+    public static function deviceId(): \App\Core\Rule
+    {
+        return V::regex('/^[A-Za-z0-9_-]{8,64}$/', 'This device could not be identified.');
+    }
+
+    public static function phoneDisconnect(): array
+    {
+        return ['device_id' => self::deviceId(), 'remove_people' => V::bool()->default(false)];
+    }
+
     public static function interaction(): array
     {
         return [
@@ -234,7 +262,7 @@ final class Schemas
     {
         return [
             'mood' => V::enum(['quick', 'funny', 'light', 'personal', 'deep', 'memory', 'wyr', 'guess', 'story'], 'Please choose a mood.'),
-            'category' => V::enum(['family', 'friends', 'couples', 'colleagues', 'faith'])->nullable(),
+            'category' => V::enum(['general', 'family', 'friends', 'couples', 'colleagues', 'faith'])->nullable(),
             'count' => V::int(1, 50, 'Questions')->default(12),
         ];
     }

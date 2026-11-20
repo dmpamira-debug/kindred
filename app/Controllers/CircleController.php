@@ -164,6 +164,29 @@ final class CircleController
         return [201, ['created' => $created, 'skipped' => $skipped]];
     }
 
+    // ── Automatic contact sync (mobile app) ──
+    public static function phoneSync(Request $r): array
+    {
+        return [200, \App\Services\PhoneSync::sync($r->userId, $r->body)];
+    }
+
+    public static function phoneSyncState(Request $r): array
+    {
+        $deviceId = (string) ($r->query['device_id'] ?? '');
+        if (!preg_match('/^[A-Za-z0-9_-]{8,64}$/', $deviceId)) throw HttpError::badRequest('This device could not be identified.');
+        return [200, \App\Services\PhoneSync::state($r->userId, $deviceId)];
+    }
+
+    public static function phoneDevices(Request $r): array
+    {
+        return [200, ['devices' => \App\Services\PhoneSync::devices($r->userId)]];
+    }
+
+    public static function phoneDisconnect(Request $r): array
+    {
+        return [200, \App\Services\PhoneSync::disconnect($r->userId, $r->body['device_id'], (bool) $r->body['remove_people'])];
+    }
+
     // ── Interactions ──
     public static function listInteractions(Request $r): array
     {
